@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vila City Futsal</title>
+<meta name="description" content="Vila City Futsal, desde 2022. Mais que um time, uma família. Quer jogar com a gente?">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Vila City Futsal">
+<meta property="og:description" content="Mais que um time, uma família. Quer jogar com a gente?">
+<meta property="og:image" content="img/logo.webp">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="travado">
+
+<!-- ABERTURA: fundo preto e vermelho, brasão gira como moeda e ganha brilho. ~4,5 s, dá pra pular -->
+<div id="intro" role="presentation">
+  <div class="fundo" aria-hidden="true"></div>
+  <div class="palco" aria-hidden="true"><div class="moeda">
+    <i class="borda" style="--z:-6px"></i><i class="borda" style="--z:-4px"></i><i class="borda" style="--z:-2px"></i><i class="borda" style="--z:0px"></i><i class="borda" style="--z:2px"></i><i class="borda" style="--z:4px"></i>
+    <img class="face frente" src="img/logo.webp" alt=""><img class="face costas" src="img/logo.webp" alt="">
+    <span class="brilho"></span>
+  </div></div>
+  <p class="intro-nome" aria-hidden="true">Vila City Futsal</p>
+  <button id="pular" type="button">Pular</button>
+</div>
+
+<!-- TELA DE CAMPEÃO: aparece uma vez por visita, depois da abertura -->
+<div id="campeao" hidden role="dialog" aria-modal="true" aria-label="Vila City, campeão da Liga Ceará Sub-15 2026">
+  <div class="camp-fundo" aria-hidden="true"></div>
+  <div class="camp-conteudo">
+    <p class="camp-rotulo">Liga Ceará de Futsal</p>
+    <h2>Campeão</h2>
+    <p class="camp-sub">Sub-15 · 2026</p>
+    <figure class="camp-foto"><img src="img/campeao.webp" alt="Elenco do Vila City com o troféu e as medalhas de campeão da Liga Ceará Sub-15" width="1100" height="825"></figure>
+    <p class="camp-final">Na final, 1 x 1 com o Instituto Cumbuco Bom de Bola. O Vila City ganhou nos pênaltis por 4 x 3.</p>
+    <button id="camp-entrar" type="button" class="btn principal">Entrar no site</button>
+  </div>
+</div>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Vila City Futsal, início"><img src="img/logo.webp" alt="" width="40" height="40"></a>
+  <nav aria-label="Seções">
+    <a href="#jogos">Jogos</a>
+    <a href="#destaques">Destaques</a>
+    <a href="#historia">História</a>
+    <a href="#cadastro" class="entrar">Entrar</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- INÍCIO -->
+<section class="capa" id="inicio">
+  <div class="capa-in">
+    <p class="selo">Desde 2022</p>
+    <p class="titulo-chip">Campeão Liga Ceará Sub-15 2026</p>
+    <h1>Vila City <span>Futsal</span></h1>
+    <p class="mais">Mais que um time, uma família.</p>
+    <div class="arena" id="arena">
+      <div class="e3d" id="e3d" role="img" aria-label="Brasão do Vila City Futsal em 3D">
+        <i class="borda" style="--z:-6px"></i><i class="borda" style="--z:-4px"></i><i class="borda" style="--z:-2px"></i><i class="borda" style="--z:0px"></i><i class="borda" style="--z:2px"></i><i class="borda" style="--z:4px"></i>
+        <img class="face frente" src="img/logo.webp" alt="" width="280" height="280">
+        <span class="reflexo"></span>
+      </div>
+      <p class="dica3d">Mexe o dedo no brasão.</p>
+    </div>
+    <figure class="foto">
+      <img src="img/capa.webp" alt="Atletas do Vila City Futsal de camisa vermelha na quadra" width="1179" height="884">
+    </figure>
+    <blockquote class="frase">Só vive o propósito, quem suporta o processo</blockquote>
+    <div class="botoes">
+      <a class="btn principal" href="#cadastro">Quer jogar com a gente?</a>
+      <a class="btn" href="https://wa.me/5585996015110?text=Oi!%20Vi%20o%20site%20do%20Vila%20City%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="https://www.instagram.com/vila_city_2022__/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- JOGOS E RESULTADOS: logo depois da capa. Lê uma planilha do Google. Sem jogo cadastrado, mostra o aviso. -->
+<section class="jogos" id="jogos">
+  <div class="miolo">
+    <p class="rotulo">Calendário e resultados</p>
+    <h2>Jogos</h2>
+    <div id="proximo" class="proximo" aria-live="polite"></div>
+    <div id="resumo" class="resumo"></div>
+    <h3 class="sub-titulo" id="t-resultados" hidden>Últimos resultados</h3>
+    <div id="lista-resultados" class="lista-jogos"></div>
+    <h3 class="sub-titulo" id="t-depois" hidden>Depois</h3>
+    <div id="lista-jogos" class="lista-jogos"></div>
+  </div>
+</section>
+
+<!-- DESTAQUES: artilheiro e assistências, de uma planilha -->
+<section class="destaques" id="destaques">
+  <div class="miolo">
+    <p class="rotulo">Os melhores do ano</p>
+    <h2>Destaques</h2>
+    <p class="sub">Gols e assistências de cada atleta, atualizados ao longo da temporada.</p>
+    <div id="destaques-corpo" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- HISTÓRIA: texto do cliente, em passos curtos -->
+<section class="historia" id="historia">
+  <div class="miolo">
+    <p class="rotulo">Nossa história</p>
+    <h2>Uma família que nasceu de um sonho</h2>
+    <ol class="passos">
+      <li class="passo"><b class="ano">2022</b><p>Tudo começou com um sonho. Mais do que formar uma equipe de futsal, a ideia era construir uma família e transformar vidas através do esporte.</p></li>
+      <li class="passo"><b class="ano">No caminho</b><p>Teve desafio, dificuldade e aprendizado. Cada treino, cada jogo e cada atleta que vestiu a camisa ajudou a construir a identidade do Vila City.</p></li>
+      <li class="passo"><b class="ano">Por trás</b><p>Nenhuma conquista acontece sozinha. Por trás de cada resultado tem treinador, atleta, família, apoiador e gente que acreditou no trabalho.</p></li>
+      <li class="passo"><b class="ano">2026</b><p>Hoje a gente olha pra trás com orgulho e pra frente com muito sonho pra realizar. O objetivo é formar atletas e também cidadãos. E em 2026 veio o título: campeão da Liga Ceará Sub-15.</p></li>
+    </ol>
+    <div class="fotos">
+      <figure><img src="img/campeao.webp" alt="Elenco do Vila City com o troféu e as medalhas de campeão da Liga Ceará Sub-15 2026" loading="lazy"></figure>
+      <figure><img src="img/equipe-treinador.webp" alt="Treinador e atletas do Vila City sorrindo em uma selfie na quadra" loading="lazy"></figure>
+      <figure><img src="img/equipe-treino.webp" alt="Atletas e comissão do Vila City reunidos na quadra coberta depois de um treino" loading="lazy"></figure>
+      <figure><img src="img/equipe-noite.webp" alt="Atletas do Vila City de camisa vermelha posando em quadra à noite" loading="lazy"></figure>
+    </div>
+    <p class="fecho">Vila City: mais que um time, uma família!</p>
+  </div>
+</section>
+
+<!-- CADASTRO -->
+<section class="cadastro" id="cadastro">
+  <div class="miolo">
+    <blockquote class="frase pequena">Só vive o propósito, quem suporta o processo</blockquote>
+    <p class="rotulo">Entrar na equipe</p>
+    <h2>Quer jogar com a gente?</h2>
+    <p class="sub">Preenche aí. Vai abrir o WhatsApp da equipe com tudo pronto, é só apertar enviar.</p>
+
+    <div class="carta-area" id="carta-area">
+      <div class="carta3d" id="carta3d" aria-hidden="true">
+        <div class="carta-face">
+          <img class="carta-logo" src="img/logo.webp" alt="" width="56" height="56">
+          <p class="carta-clube">Vila City Futsal</p>
+          <p class="carta-pos" id="c-pos">Posição</p>
+          <p class="carta-nome" id="c-nome">Seu nome</p>
+          <p class="carta-idade" id="c-idade">Sua idade</p>
+          <span class="reflexo"></span>
+        </div>
+      </div>
+      <p class="dica3d">Essa é a sua carta. Mexe nela com o dedo. Ela só aparece aqui, nada é enviado até você apertar o botão.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="campo">
+        <label for="nome">Nome do atleta</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required maxlength="80">
+        <small>Pra gente saber quem é você.</small>
+      </div>
+      <div class="campo">
+        <label for="idade">Idade</label>
+        <input id="idade" name="idade" type="number" inputmode="numeric" min="5" max="60" required>
+        <small>Pra te colocar na categoria certa.</small>
+      </div>
+      <div class="campo">
+        <label for="posicao">Posição</label>
+        <select id="posicao" name="posicao" required>
+          <option value="">Escolhe uma</option>
+          <option>Goleiro</option><option>Fixo</option><option>Ala</option><option>Pivô</option><option>Ainda não sei</option>
+        </select>
+        <small>Pra saber onde você joga melhor.</small>
+      </div>
+      <div class="campo">
+        <label for="equipes">Equipes por onde passou <em>(opcional)</em></label>
+        <textarea id="equipes" name="equipes" rows="3" maxlength="300"></textarea>
+        <small>Pra gente conhecer sua experiência. Se nunca jogou em time, deixa em branco.</small>
+      </div>
+      <div class="campo">
+        <label for="contato">Número pra contato (WhatsApp)</label>
+        <input id="contato" name="contato" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 90000-0000" required maxlength="20">
+        <small>É por aqui que a equipe vai te chamar. Se o atleta for menor de idade, coloca o número do responsável.</small>
+      </div>
+      <div class="campo">
+        <label for="responsavel">Nome do pai, da mãe ou do responsável</label>
+        <input id="responsavel" name="responsavel" type="text" required maxlength="80">
+        <small>Se o atleta for menor, a equipe precisa falar com um responsável.</small>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="confirmo" value="sim" required>
+        <span>Sou o responsável (ou o atleta é maior de idade) e concordo que a equipe use esses dados só pra entrar em contato sobre a vaga.</span>
+      </label>
+      <input type="text" name="site" class="isca" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn principal" type="submit" id="enviar">Enviar pelo WhatsApp</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p class="aviso">Seus dados vão numa mensagem de WhatsApp pro número da equipe, que é quem vai te chamar. Servem só pra organizar quem quer entrar. Não aparecem no site e não vão pra ninguém. Quer apagar? É só pedir na conversa.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <img src="img/logo.webp" alt="" width="64" height="64">
+  <p>Vila City Futsal · desde 2022</p>
+  <div class="botoes linha">
+    <a class="btn" href="https://wa.me/5585996015110" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="https://www.instagram.com/vila_city_2022__/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<nav id="redes" class="redes" aria-label="Instagram e WhatsApp da equipe" hidden>
+  <a class="r-zap" href="https://wa.me/5585996015110?text=Oi!%20Vi%20o%20site%20do%20Vila%20City%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9.3 8.6c.3 2.6 2.7 5 5.4 5.6l1.3-1.3-2.1-1.1-.9.8c-.8-.4-1.6-1.2-2-2l.8-.9-1.1-2.1z" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a class="r-insta" href="https://www.instagram.com/vila_city_2022__/" target="_blank" rel="noopener" aria-label="Abrir o Instagram da equipe">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+</nav>
+
+<div id="bola-fixa" hidden>
+  <canvas id="bola" role="img" aria-label="Bola de futsal em 3D. Toque para chutar."></canvas>
+  <span class="bola-dica" id="bola-dica">Toca na bola</span>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

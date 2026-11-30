@@ -1,0 +1,357 @@
+(function () {
+  'use strict';
+  var CFG = window.VILA || {};
+
+  /* ---------- Abertura: ~4,5 s, dá pra pular (botão, toque, Esc ou Enter) ---------- */
+  var intro = document.getElementById('intro');
+  var feita = false;
+  var camp = document.getElementById('campeao');
+  var redes = document.getElementById('redes');
+  function libera() {
+    document.body.classList.remove('travado'); iniciaBola();
+    if (redes) {
+      redes.hidden = false;
+      var cad = document.getElementById('cadastro');
+      if (cad && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { redes.classList.toggle('some', es[0].isIntersecting); }, { threshold: 0.02 }).observe(cad);
+      }
+    }
+  }
+  function jaViu() { try { return sessionStorage.getItem('vc-campeao') === '1'; } catch (e) { return false; } }
+  function marcaViu() { try { sessionStorage.setItem('vc-campeao', '1'); } catch (e) {} }
+  /* A tela de campeão já fica por baixo da abertura enquanto ela some, assim não aparece o site no meio. */
+  function preparaCampeao() {
+    if (!camp || jaViu()) return false;
+    camp.style.transition = 'none';
+    camp.hidden = false; camp.classList.add('ver');
+    void camp.offsetWidth; camp.style.transition = '';
+    return true;
+  }
+  function mostraCampeao(aberta) {
+    if (!aberta) { libera(); return; }
+    var b = document.getElementById('camp-entrar'); if (b) b.focus({ preventScroll: true });
+  }
+  function fechaCampeao() {
+    if (!camp || camp.hidden) return;
+    marcaViu(); camp.classList.remove('ver');
+    setTimeout(function () { camp.hidden = true; libera(); }, 500);
+  }
+  if (camp) {
+    document.getElementById('camp-entrar').addEventListener('click', fechaCampeao);
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaCampeao(); });
+  }
+  function fim() {
+    if (feita) return; feita = true;
+    var aberta = preparaCampeao();
+    intro.classList.add('fim');
+    setTimeout(function () { intro.style.display = 'none'; mostraCampeao(aberta); }, 650);
+  }
+  document.getElementById('pular').addEventListener('click', fim);
+  intro.addEventListener('click', fim);
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') fim(); });
+  setTimeout(fim, 4400);
+
+  /* ---------- História: passos aparecem ao rolar ---------- */
+  var passos = document.querySelectorAll('.passo');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vivo'); io.unobserve(e.target); } });
+    }, { threshold: .35 });
+    passos.forEach(function (p) { io.observe(p); });
+  } else { passos.forEach(function (p) { p.classList.add('vivo'); }); }
+
+  /* ---------- Jogos e resultados: lê o CSV publicado da planilha ----------
+     Colunas (linha 1 = títulos): data | hora | adversario | local | campeonato | placar
+     data dd/mm/aaaa. placar = gols do Vila City x gols do adversário (exemplo: 4 x 2), só depois do jogo. */
+  var MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function csv(t) {
+    var linhas = [], l = [], c = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { l.push(c); c = ''; }
+      else if (ch === '\n') { l.push(c); linhas.push(l); l = []; c = ''; }
+      else if (ch !== '\r') c += ch;
+    }
+    if (c || l.length) { l.push(c); linhas.push(l); }
+    return linhas;
+  }
+  function baixa(url, ok, falha) {
+    if (!url) { falha(); return; }
+    fetch(url).then(function (r) { return r.text(); }).then(ok).catch(falha);
+  }
+  var elProx = document.getElementById('proximo'), elRes = document.getElementById('lista-resultados'), elDep = document.getElementById('lista-jogos'),
+      elResumo = document.getElementById('resumo'), tRes = document.getElementById('t-resultados'), tDep = document.getElementById('t-depois');
+  function jogosVazio() {
+    elProx.innerHTML = '<div class="vazio"><b>Em breve</b>Os próximos jogos e resultados aparecem aqui. Segue a gente no Instagram pra ver primeiro.</div>';
+  }
+  function par(p) { var m = /(\d+)\s*[xX×-]\s*(\d+)/.exec(p || ''); return m ? [+m[1], +m[2]] : null; }
+  function resultado(p, pen) {
+    var s = par(p);
+    if (!s) return null;
+    var tipo = s[0] > s[1] ? 'vitoria' : s[0] < s[1] ? 'derrota' : 'empate', pp = par(pen);
+    if (tipo === 'empate' && pp && pp[0] !== pp[1]) tipo = pp[0] > pp[1] ? 'vitoria' : 'derrota';
+    return { a: s[0], b: s[1], tipo: tipo, pen: pp };
+  }
+  function cartaoJogo(j, comResultado) {
+    var det = [j.hora, j.local, j.camp].filter(Boolean).map(esc).join(' · ');
+    var res = resultado(j.placar, j.penaltis), selo = '';
+    if (comResultado) {
+      selo = res ? '<span class="placar ' + res.tipo + '"><b>' + res.a + ' x ' + res.b + '</b> ' + ({vitoria:'Vitória',empate:'Empate',derrota:'Derrota'})[res.tipo] + '</span>' +
+                   (res.pen ? '<span class="pen">' + res.pen[0] + ' x ' + res.pen[1] + ' nos pênaltis</span>' : '')
+                 : '<span class="placar">Resultado em breve</span>';
+    }
+    if (j.foto) {
+      return '<article class="jogo-final ' + (res ? res.tipo : '') + '"><img src="' + esc(j.foto) + '" alt="Elenco do Vila City com o troféu da final" loading="lazy">' +
+        '<div class="final-corpo">' + (j.titulo ? '<p class="final-selo">' + esc(j.titulo) + '</p>' : '') + '<h3>Vila City x ' + esc(j.adv) + '</h3><p>' +
+        ('0' + j.d.getDate()).slice(-2) + ' ' + MESES[j.d.getMonth()] + ' · ' + det + '</p>' + selo + '</div></article>';
+    }
+    return '<article class="jogo ' + (res ? res.tipo : '') + '"><div class="jogo-dia"><b>' + ('0' + j.d.getDate()).slice(-2) + '</b><span>' + MESES[j.d.getMonth()] + '</span></div>' +
+      '<div><h3>Vila City x ' + esc(j.adv) + '</h3><p>' + det + '</p>' + selo + '</div></article>';
+  }
+  function linhaJogo(o) {
+    var p = String(o.data || '').trim().split('/');
+    return { d: new Date(+p[2], +p[1] - 1, +p[0]), hora: (o.hora || '').trim(), adv: (o.adversario || '').trim(), local: (o.local || '').trim(),
+             camp: (o.campeonato || '').trim(), placar: (o.placar || '').trim(), penaltis: (o.penaltis || '').trim(), titulo: o.titulo || '', foto: o.foto || '' };
+  }
+  function desenhaJogos(texto) {
+    var jogos = csv(texto).slice(1).filter(function (r) { return r[0] && r[2]; }).map(function (r) {
+      return linhaJogo({ data: r[0], hora: r[1], adversario: r[2], local: r[3], campeonato: r[4], placar: r[5], penaltis: r[6] });
+    }).filter(function (j) { return !isNaN(j.d); });
+    (CFG.JOGOS_FIXOS || []).forEach(function (f) {
+      var x = linhaJogo(f);
+      var igual = jogos.some(function (j) { return j.d.getTime() === x.d.getTime() && j.adv.toLowerCase() === x.adv.toLowerCase(); });
+      if (!igual && !isNaN(x.d)) jogos.push(x);
+    });
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    var futuros = jogos.filter(function (j) { return j.d >= hoje && !resultado(j.placar, j.penaltis); }).sort(function (a, b) { return a.d - b.d; });
+    var passados = jogos.filter(function (j) { return j.d < hoje || resultado(j.placar, j.penaltis); }).sort(function (a, b) { return b.d - a.d; });
+    if (!futuros.length && !passados.length) { jogosVazio(); return; }
+    if (futuros.length) {
+      var p = futuros[0], dias = Math.round((p.d - hoje) / 86400000);
+      var quando = dias === 0 ? 'É hoje!' : dias === 1 ? 'É amanhã' : 'Faltam ' + dias + ' dias';
+      var det = [p.hora, p.local, p.camp].filter(Boolean).map(esc).join(' · ');
+      elProx.innerHTML = '<div class="prox-card"><p class="prox-rotulo">Próximo jogo</p><p class="prox-quando">' + quando + '</p>' +
+        '<h3>Vila City <span>x</span> ' + esc(p.adv) + '</h3><p class="prox-data">' + ('0' + p.d.getDate()).slice(-2) + ' ' + MESES[p.d.getMonth()] + (det ? ' · ' + det : '') + '</p></div>';
+      var depois = futuros.slice(1, 4);
+      if (depois.length) { tDep.hidden = false; elDep.innerHTML = depois.map(function (j) { return cartaoJogo(j, false); }).join(''); }
+    } else {
+      elProx.innerHTML = '<div class="vazio"><b>Sem jogo marcado</b>O próximo jogo aparece aqui assim que for marcado.</div>';
+    }
+    if (passados.length) {
+      var v = 0, e = 0, d2 = 0;
+      passados.forEach(function (j) { var r = resultado(j.placar, j.penaltis); if (r) { if (r.tipo === 'vitoria') v++; else if (r.tipo === 'empate') e++; else d2++; } });
+      if (v + e + d2) elResumo.innerHTML = '<span class="chip vitoria"><b>' + v + '</b> ' + (v === 1 ? 'vitória' : 'vitórias') + '</span><span class="chip empate"><b>' + e + '</b> ' + (e === 1 ? 'empate' : 'empates') + '</span><span class="chip derrota"><b>' + d2 + '</b> ' + (d2 === 1 ? 'derrota' : 'derrotas') + '</span>';
+      tRes.hidden = false;
+      elRes.innerHTML = passados.slice(0, 5).map(function (j) { return cartaoJogo(j, true); }).join('');
+    }
+  }
+  baixa(CFG.JOGOS_CSV, desenhaJogos, function () { if ((CFG.JOGOS_FIXOS || []).length) desenhaJogos('data,hora,adversario,local,campeonato,placar,penaltis\n'); else jogosVazio(); });
+
+  /* ---------- Destaques: artilheiro e assistências ----------
+     Colunas: jogador | gols | assistencias */
+  var elDest = document.getElementById('destaques-corpo');
+  function destaquesVazio() {
+    elDest.innerHTML = '<div class="vazio"><b>Em breve</b>O artilheiro e o líder de assistências aparecem aqui conforme os jogos acontecem.</div>';
+  }
+  function desenhaDestaques(texto) {
+    var lin = csv(texto).slice(1).filter(function (r) { return r[0] && r[0].trim(); }).map(function (r) {
+      return { n: r[0].trim(), g: parseInt(r[1], 10) || 0, a: parseInt(r[2], 10) || 0 };
+    });
+    if (!lin.length) { destaquesVazio(); return; }
+    lin.sort(function (x, y) { return y.g - x.g || y.a - x.a || x.n.localeCompare(y.n); });
+    function lider(campo) {
+      var max = Math.max.apply(null, lin.map(function (l) { return l[campo]; }));
+      if (max <= 0) return null;
+      return { max: max, nomes: lin.filter(function (l) { return l[campo] === max; }).map(function (l) { return esc(l.n); }).join(' e ') };
+    }
+    var art = lider('g'), ass = lider('a');
+    var cards = '<div class="dest-cards">' +
+      '<div class="dest-card"><p class="dest-rotulo">Artilheiro</p><p class="dest-nome">' + (art ? art.nomes : 'A definir') + '</p><p class="dest-num">' + (art ? '<b>' + art.max + '</b> gols' : '') + '</p></div>' +
+      '<div class="dest-card"><p class="dest-rotulo">Mais assistências</p><p class="dest-nome">' + (ass ? ass.nomes : 'A definir') + '</p><p class="dest-num">' + (ass ? '<b>' + ass.max + '</b> assistências' : '') + '</p></div></div>';
+    var tab = '<div class="tab-rolagem"><table class="tabela"><thead><tr><th>#</th><th>Jogador</th><th>Gols</th><th>Assist.</th></tr></thead><tbody>' +
+      lin.map(function (l, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.n) + '</td><td>' + l.g + '</td><td>' + l.a + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    elDest.innerHTML = cards + tab;
+  }
+  baixa(CFG.DESTAQUES_CSV, desenhaDestaques, destaquesVazio);
+
+  /* ---------- Cadastro: abre o WhatsApp da equipe com a mensagem pronta ---------- */
+  var form = document.getElementById('form');
+  var status = document.getElementById('status');
+  var botao = document.getElementById('enviar');
+  function msg(t, tipo) { status.textContent = t; status.className = 'status ' + (tipo || ''); }
+  function textoZap(f) {
+    function v(k) { return (f[k].value || '').trim(); }
+    return 'Oi! Quero entrar no Vila City Futsal.\n\n' +
+      'Nome do atleta: ' + v('nome') + '\n' +
+      'Idade: ' + v('idade') + '\n' +
+      'Posição: ' + v('posicao') + '\n' +
+      'Equipes por onde passou: ' + (v('equipes') || 'nenhuma por enquanto') + '\n' +
+      'Contato (WhatsApp): ' + v('contato') + '\n' +
+      'Pai, mãe ou responsável: ' + v('responsavel') + '\n\n' +
+      'Sou o responsável (ou o atleta é maior de idade) e concordo que a equipe use esses dados só pra entrar em contato sobre a vaga.';
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.site && form.site.value) return; /* campo escondido anti-robô */
+    var ok = true;
+    form.querySelectorAll('.campo').forEach(function (c) {
+      var i = c.querySelector('input,select,textarea');
+      var vazioReq = i.required && !i.value.trim();
+      c.classList.toggle('erro', vazioReq); if (vazioReq) ok = false;
+    });
+    if (!form.confirmo.checked) { ok = false; }
+    if (!ok) { msg('Falta preencher alguma coisa. Confere os campos e a caixinha de confirmação.', 'erro'); return; }
+    var url = 'https://wa.me/' + (CFG.WHATSAPP || '5585996015110') + '?text=' + encodeURIComponent(textoZap(form));
+    msg('Abrindo o WhatsApp da equipe. É só apertar enviar lá.', 'ok');
+    status.insertAdjacentHTML('beforeend', ' <a class="link-zap" href="' + url + '" target="_blank" rel="noopener">Se não abriu, toca aqui.</a>');
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) { window.location.href = url; }
+  });
+
+  /* ---------- 3D leve: inclina o brasão e a carta com o dedo, o mouse ou o giro do celular ---------- */
+  var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function inclina(alvo, area, gy, gx) {
+    if (!alvo || reduz) return;
+    var visivel = true, ultimo = 0;
+    function aplica(x, y) {
+      x = Math.max(-1, Math.min(1, x)); y = Math.max(-1, Math.min(1, y));
+      alvo.style.transform = 'rotateY(' + (x * gy) + 'deg) rotateX(' + (-y * gx) + 'deg)';
+      alvo.style.setProperty('--bx', (120 - (x + 1) * 80) + '%');
+    }
+    function pt(e) {
+      var r = area.getBoundingClientRect();
+      ultimo = Date.now();
+      aplica(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+    }
+    area.addEventListener('pointermove', pt);
+    area.addEventListener('pointerdown', pt);
+    area.addEventListener('pointerleave', function () { aplica(0, 0); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }).observe(area);
+    }
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      window.addEventListener('deviceorientation', function (e) {
+        if (!visivel || e.gamma == null || Date.now() - ultimo < 1500) return;
+        aplica(e.gamma / 28, (e.beta - 40) / 28);
+      });
+    }
+  }
+  inclina(document.getElementById('e3d'), document.getElementById('arena'), 30, 22);
+  inclina(document.getElementById('carta3d'), document.getElementById('carta-area'), 24, 18);
+
+  /* ---------- Carta de atleta ao vivo (fica só na tela, nada é enviado) ---------- */
+  var cNome = document.getElementById('c-nome'), cIdade = document.getElementById('c-idade'), cPos = document.getElementById('c-pos');
+  function carta() {
+    var n = form.nome.value.trim(), i = form.idade.value.trim(), p = form.posicao.value;
+    cNome.textContent = n || 'Seu nome'; cNome.classList.toggle('vazio-c', !n);
+    cIdade.textContent = i ? i + (i === '1' ? ' ano' : ' anos') : 'Sua idade'; cIdade.classList.toggle('vazio-c', !i);
+    cPos.textContent = p || 'Posição'; cPos.classList.toggle('vazio-c', !p);
+  }
+  ['nome', 'idade', 'posicao'].forEach(function (k) {
+    form[k].addEventListener('input', carta); form[k].addEventListener('change', carta);
+  });
+  form.addEventListener('reset', function () { setTimeout(carta, 0); });
+  carta();
+
+  /* ---------- Bola de futsal 3D que acompanha a rolagem ----------
+     Desenhada por cálculo (gomos de bola de verdade), sem imagem. O three.js só carrega
+     depois da abertura e só em aparelho que aguenta. Toque na bola = chute. */
+  var bolaIniciada = false;
+  function iniciaBola() {
+    if (bolaIniciada) return; bolaIniciada = true;
+    var caixa = document.getElementById('bola-fixa'), cv = document.getElementById('bola');
+    try {
+      var t = document.createElement('canvas');
+      if (!(t.getContext('webgl2') || t.getContext('webgl'))) return;
+    } catch (e) { return; }
+    if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return;
+    var s = document.createElement('script');
+    s.src = 'lib/three.min.js';
+    s.onload = function () { try { montaBola(cv, caixa); } catch (e) { caixa.hidden = true; } };
+    document.head.appendChild(s);
+  }
+  function montaBola(cv, caixa) {
+    var THREE = window.THREE, PHI = (1 + Math.sqrt(5)) / 2;
+    var r = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+    r.setSize(88, 88, false);
+    var cena = new THREE.Scene();
+    var cam = new THREE.PerspectiveCamera(26, 1, .1, 50); cam.position.set(0, 0, 5);
+    /* centros dos gomos: 12 pentágonos (vértices do icosaedro) e 20 hexágonos (faces dele) */
+    var C = [], i, a, b;
+    [[0, 1, PHI], [0, 1, -PHI], [0, -1, PHI], [0, -1, -PHI]].forEach(function (v) { C.push(new THREE.Vector3(v[0], v[1], v[2]).normalize()); });
+    [[1, PHI, 0], [1, -PHI, 0], [-1, PHI, 0], [-1, -PHI, 0]].forEach(function (v) { C.push(new THREE.Vector3(v[0], v[1], v[2]).normalize()); });
+    [[PHI, 0, 1], [-PHI, 0, 1], [PHI, 0, -1], [-PHI, 0, -1]].forEach(function (v) { C.push(new THREE.Vector3(v[0], v[1], v[2]).normalize()); });
+    for (a = -1; a <= 1; a += 2) for (b = -1; b <= 1; b += 2) for (i = -1; i <= 1; i += 2) C.push(new THREE.Vector3(a, b, i).normalize());
+    [[0, 1 / PHI, PHI], [1 / PHI, PHI, 0], [PHI, 0, 1 / PHI]].forEach(function (v) {
+      for (var sa = -1; sa <= 1; sa += 2) for (var sb = -1; sb <= 1; sb += 2) {
+        var p = v.slice(), k = 0; for (var q = 0; q < 3; q++) if (p[q] !== 0) { p[q] *= (k++ ? sb : sa); }
+        C.push(new THREE.Vector3(p[0], p[1], p[2]).normalize());
+      }
+    });
+    var mat = new THREE.ShaderMaterial({
+      uniforms: { uC: { value: C } },
+      vertexShader: 'varying vec3 vO; varying vec3 vN; varying vec3 vV;' +
+        'void main(){ vO = normalize(position); vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform vec3 uC[32]; varying vec3 vO; varying vec3 vN; varying vec3 vV;' +
+        'void main(){' +
+        ' vec3 n = normalize(vO); float d1 = -2.0, d2 = -2.0; int id = 0;' +
+        ' for (int k = 0; k < 32; k++){ float d = dot(n, uC[k]) - ((k < 12) ? 0.03 : 0.0); if (d > d1){ d2 = d1; d1 = d; id = k; } else if (d > d2){ d2 = d; } }' +
+        ' float e = d1 - d2; float w = fwidth(e) * 0.9;' +
+        ' float costura = 1.0 - smoothstep(0.004, 0.004 + w + 0.006, e);' +
+        ' vec3 branco = vec3(0.96, 0.96, 0.97); vec3 vermelho = vec3(0.86, 0.07, 0.11);' +
+        ' vec3 base = (id < 12) ? vermelho : branco;' +
+        ' base = mix(base, vec3(0.08, 0.07, 0.08), costura * 0.92);' +
+        ' vec3 N = normalize(vN); vec3 L = normalize(vec3(-0.5, 0.7, 0.8));' +
+        ' float dif = max(dot(N, L), 0.0); float amb = 0.42;' +
+        ' vec3 H = normalize(L + normalize(vV)); float esp = pow(max(dot(N, H), 0.0), 42.0) * 0.55;' +
+        ' float borda = pow(1.0 - max(dot(N, normalize(vV)), 0.0), 3.0) * 0.18;' +
+        ' vec3 cor = base * (amb + dif * 0.78) + vec3(esp) + vec3(borda);' +
+        ' gl_FragColor = vec4(cor, 1.0); }'
+    });
+    var bola = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), mat);
+    bola.rotation.set(.3, -.4, 0);
+    cena.add(bola);
+
+    var dica = document.getElementById('bola-dica');
+    var alt = 0, vy = 0, giroX = 0, giroY = .01, scrollAnt = window.scrollY, rodando = false, escondida = false;
+    function quadro() {
+      var dy = window.scrollY - scrollAnt; scrollAnt = window.scrollY;
+      giroX += (dy * .012 - giroX) * .25;               /* rola junto com a página */
+      giroY += (.006 - giroY) * .04;
+      vy -= .9; alt += vy;                               /* chute: pulo com gravidade, em pixels */
+      if (alt < 0) { alt = 0; vy = Math.abs(vy) > 3 ? -vy * .5 : 0; }
+      bola.rotation.x += giroX; bola.rotation.y += giroY;
+      caixa.style.transform = 'translateY(' + (-alt) + 'px)';
+      r.render(cena, cam);
+      var parada = alt === 0 && vy === 0 && Math.abs(giroX) < .0008 && Math.abs(giroY - .006) < .0006;
+      if (document.hidden || escondida || parada) { rodando = false; return; }
+      requestAnimationFrame(quadro);
+    }
+    function liga() { if (!rodando) { rodando = true; requestAnimationFrame(quadro); } }
+    window.addEventListener('scroll', liga, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) liga(); });
+    cv.addEventListener('click', function () {
+      vy = 17; giroY = .22; giroX = .1; liga();
+      if (dica) dica.classList.remove('ver');
+    });
+    /* some na seção do cadastro pra não cobrir campo nem botão; volta no rodapé */
+    var cad = document.getElementById('cadastro');
+    if ('IntersectionObserver' in window && cad) {
+      new IntersectionObserver(function (es) {
+        escondida = es[0].isIntersecting;
+        caixa.classList.toggle('some', escondida);
+        if (!escondida) liga();
+      }, { threshold: 0.02 }).observe(cad);
+    }
+    caixa.hidden = false;
+    liga();
+    if (dica) {
+      setTimeout(function () { dica.classList.add('ver'); }, 900);
+      setTimeout(function () { dica.classList.remove('ver'); }, 6000);
+    }
+  }
+})();
