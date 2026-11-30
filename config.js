@@ -14,7 +14,8 @@ window.VILA = {
   ESCUDOS: {
     'uniao futsal': 'img/escudo-uniao.webp',
     'gp academy': 'img/escudo-gp.webp',
-    'ags futsal': 'img/escudo-ags.webp'
+    'ags futsal': 'img/escudo-ags.webp',
+    'alto alegre': 'img/escudo-alto-alegre.webp'
   },
   // Jogos que já ficam no site, sem depender da planilha (dados passados pelo cliente).
   JOGOS_FIXOS: [
@@ -25,6 +26,7 @@ window.VILA = {
     { data: '10/12/2026', hora: '12:20', adversario: 'União Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 13' },
     { data: '10/12/2026', hora: '16:30', adversario: 'GP Academy', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 15' },
     { data: '11/12/2026', hora: '09:00', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 13' },
-    { data: '11/12/2026', hora: '13:10', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 15' }
+    { data: '11/12/2026', hora: '13:10', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 15' },
+    { data: '11/12/2026', hora: '15:40', adversario: 'Alto Alegre', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 13' }
   ]
 };
