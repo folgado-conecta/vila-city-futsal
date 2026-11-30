@@ -19,10 +19,10 @@ window.VILA = {
     { data: '28/11/2026', hora: '08:30', adversario: 'Instituto Cumbuco Bom de Bola', local: 'Ginásio Piamarta',
       campeonato: 'Final da Liga Ceará Sub-15', placar: '1 x 1', penaltis: '4 x 3', categoria: 'Sub 15',
       titulo: 'Campeão', foto: 'img/campeao.webp' },
-    { data: '10/12/2026', hora: '09:00', adversario: 'União Futsal', local: 'Ginásio Dom Bosco', categoria: 'Sub 15' },
-    { data: '10/12/2026', hora: '12:20', adversario: 'União Futsal', local: 'Ginásio Dom Bosco', categoria: 'Sub 13' },
-    { data: '10/12/2026', hora: '16:30', adversario: 'GP Academy', local: 'Ginásio Dom Bosco', categoria: 'Sub 15' },
-    { data: '11/12/2026', hora: '09:00', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', categoria: 'Sub 13' },
-    { data: '11/12/2026', hora: '13:10', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', categoria: 'Sub 15' }
+    { data: '10/12/2026', hora: '09:00', adversario: 'União Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 15' },
+    { data: '10/12/2026', hora: '12:20', adversario: 'União Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 13' },
+    { data: '10/12/2026', hora: '16:30', adversario: 'GP Academy', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 15' },
+    { data: '11/12/2026', hora: '09:00', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 13' },
+    { data: '11/12/2026', hora: '13:10', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 15' }
   ]
 };

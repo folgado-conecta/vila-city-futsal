@@ -181,6 +181,14 @@ h1 span{color:var(--vermelho)}
 .vazio{padding:34px 20px;text-align:center;border:2px dashed rgba(255,255,255,.25);border-radius:14px;color:var(--suave)}
 .vazio b{display:block;font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:1.5rem;color:#fff;margin-bottom:6px}
 
+/* ---------- CARTÃO DA COMPETIÇÃO ---------- */
+.competicao{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;margin-top:22px;padding:14px 16px;background:var(--grafite);border:1.5px solid var(--ouro);border-radius:16px}
+.competicao img{width:84px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.comp-rotulo{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;color:var(--ouro)}
+.competicao h3{font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:1.5rem;line-height:1.05;margin:2px 0 6px}
+.competicao p:last-child{color:var(--suave);font-size:.95rem}
+@media(min-width:900px){.jogos .competicao{grid-column:1 / -1;grid-template-columns:110px 1fr;max-width:760px}.competicao img{width:110px}.competicao h3{font-size:1.9rem}}
+
 /* ---------- FILTRO DE CATEGORIA, TAGS E ESCUDOS ---------- */
 .filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .filtro[hidden]{display:none}
