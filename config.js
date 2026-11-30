@@ -8,6 +8,8 @@ window.VILA = {
   DESTAQUES_CSV: '',
   // Categorias que aparecem nos filtros.
   CATEGORIAS: ['Sub 15', 'Sub 13'],
+  // Logo do Vila City nos confrontos.
+  LOGO_VC: 'img/logo.webp',
   // Escudos dos adversários (chave: nome em minúsculas e sem acento).
   ESCUDOS: {
     'uniao futsal': 'img/escudo-uniao.webp',

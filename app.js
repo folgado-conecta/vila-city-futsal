@@ -110,9 +110,12 @@
     if (tipo === 'empate' && pp && pp[0] !== pp[1]) tipo = pp[0] > pp[1] ? 'vitoria' : 'derrota';
     return { a: s[0], b: s[1], tipo: tipo, pen: pp };
   }
-  function rival(j) {
-    var src = ESCUDOS[chave(j.adv)];
-    return (src ? '<img class="escudo" src="' + esc(src) + '" alt="" loading="lazy">' : '') + esc(j.adv);
+  function rival(j) { return esc(j.adv); }
+  /* confronto: escudo do Vila City x escudo do rival (só quando temos o escudo do rival) */
+  function confronto(j) {
+    var src = ESCUDOS[chave(j.adv)], vc = CFG.LOGO_VC;
+    if (!src || !vc) return '';
+    return '<div class="confronto"><img class="e-vc" src="' + esc(vc) + '" alt="Vila City Futsal" loading="lazy"><span class="e-x">x</span><img class="e-rv" src="' + esc(src) + '" alt="' + esc(j.adv) + '" loading="lazy"></div>';
   }
   function tag(j) { return j.cat ? '<span class="tag-cat">' + esc(j.cat) + '</span> ' : ''; }
   function cartaoJogo(j, comResultado) {
@@ -130,13 +133,13 @@
         dia + ' ' + MESES[j.d.getMonth()] + ' · ' + det + '</p>' + selo + '</div></article>';
     }
     return '<article class="jogo ' + (res ? res.tipo : '') + '"><div class="jogo-dia"><b>' + dia + '</b><span>' + MESES[j.d.getMonth()] + '</span></div>' +
-      '<div>' + tag(j) + '<h3>Vila City x ' + rival(j) + '</h3><p>' + det + '</p>' + selo + '</div></article>';
+      '<div>' + tag(j) + confronto(j) + '<h3>Vila City x ' + rival(j) + '</h3><p>' + det + '</p>' + selo + '</div></article>';
   }
   function cartaoProximo(p, hoje) {
     var dias = Math.round((p.d - hoje) / 86400000);
     var quando = dias === 0 ? 'É hoje!' : dias === 1 ? 'É amanhã' : 'Faltam ' + dias + ' dias';
     var det = [p.hora, p.local, p.camp].filter(Boolean).map(esc).join(' · ');
-    return '<div class="prox-card">' + (p.cat ? '<span class="tag-cat">' + esc(p.cat) + '</span>' : '') + '<p class="prox-rotulo">Próximo jogo</p><p class="prox-quando">' + quando + '</p>' +
+    return '<div class="prox-card">' + (p.cat ? '<span class="tag-cat">' + esc(p.cat) + '</span>' : '') + '<p class="prox-rotulo">Próximo jogo</p><p class="prox-quando">' + quando + '</p>' + confronto(p) +
       '<h3>Vila City <span>x</span> ' + rival(p) + '</h3><p class="prox-data">' + ('0' + p.d.getDate()).slice(-2) + ' ' + MESES[p.d.getMonth()] + (det ? ' · ' + det : '') + '</p></div>';
   }
   function linhaJogo(o) {

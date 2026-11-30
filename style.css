@@ -189,6 +189,17 @@ h1 span{color:var(--vermelho)}
 .competicao p:last-child{color:var(--suave);font-size:.95rem}
 @media(min-width:900px){.jogos .competicao{grid-column:1 / -1;grid-template-columns:110px 1fr;max-width:760px}.competicao img{width:110px}.competicao h3{font-size:1.9rem}}
 
+/* ---------- CONFRONTO COM OS ESCUDOS ---------- */
+.confronto{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.confronto img{height:56px;width:auto;max-width:72px;object-fit:contain}
+.confronto .e-vc{border-radius:50%;background:#000;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.confronto .e-rv{border-radius:10px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.confronto .e-x{font-family:var(--titulo);font-size:1.6rem;color:var(--ouro);line-height:1}
+.prox-card .confronto{margin:12px 0 14px;gap:16px}
+.prox-card .confronto img{height:84px;max-width:96px}
+.prox-card .confronto .e-x{font-size:2.2rem;color:#ffe3b0}
+@media(min-width:900px){.prox-card .confronto img{height:100px;max-width:112px}.confronto img{height:64px}}
+
 /* ---------- FILTRO DE CATEGORIA, TAGS E ESCUDOS ---------- */
 .filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .filtro[hidden]{display:none}
@@ -198,8 +209,6 @@ h1 span{color:var(--vermelho)}
 .filtro button:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .tag-cat{display:inline-block;font:700 .7rem var(--texto);letter-spacing:.14em;text-transform:uppercase;color:#161315;background:var(--ouro);border-radius:6px;padding:3px 8px;margin-bottom:6px;vertical-align:middle}
 .prox-card .tag-cat{background:#fff}
-.escudo{display:inline-block;height:1.15em;width:auto;vertical-align:-.18em;margin:0 .25em;border-radius:4px}
-.prox-card .escudo{height:1.4em}
 .vs{display:flex;align-items:center;flex-wrap:wrap;gap:.1em .3em}
 .dest-nome small{display:block;font:700 .72rem var(--texto);letter-spacing:.14em;color:var(--ouro);margin-top:2px}
 
