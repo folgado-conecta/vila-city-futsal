@@ -232,3 +232,66 @@ small{color:var(--suave);font-size:.88rem}
   .redes{transition:none}
   .fundo,.palco,.moeda,.brilho,.intro-nome{animation-duration:.01s!important;animation-delay:0s!important}
 }
+
+/* ---------- COMPUTADOR (a partir de 900px): preenche a largura, o celular não muda ---------- */
+@media(min-width:900px){
+  body{font-size:18px}
+  .miolo{max-width:1120px;padding:0 48px}
+  .topo{height:68px;padding:0 48px}
+  .marca img{width:46px;height:46px}
+  .topo nav a{font-size:.9rem;padding:10px 16px}
+  .topo nav a.entrar{padding:11px 20px}
+
+  .capa{padding:112px 0 72px;min-height:100vh;display:flex;align-items:center}
+  .capa-in{max-width:1240px;width:100%;padding:0 48px;display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"txt vis" "frase vis" "botoes vis";grid-template-rows:auto auto 1fr;column-gap:64px;align-content:center;align-items:start}
+  .capa-topo-txt{grid-area:txt;align-self:end}
+  .capa-visual{grid-area:vis;align-self:center}
+  .capa-in .frase{grid-area:frase;margin:30px 0 28px;font-size:clamp(1.8rem,2.6vw,2.6rem)}
+  .capa-in .botoes{grid-area:botoes;grid-template-columns:2fr 1fr 1fr;align-self:start}
+  h1{font-size:clamp(5.4rem,9vw,9rem);margin-top:20px}
+  .mais{font-size:1.4rem}
+  .arena{height:360px;margin:0 0 10px}
+  .e3d{width:300px}
+  .foto{margin:10px 0 0;padding:12px}
+  .foto img{aspect-ratio:3/2}
+
+  .jogos{padding:96px 0 88px}
+  .jogos .miolo{display:grid;grid-template-columns:1fr 1.1fr;column-gap:48px;align-items:start}
+  .jogos .rotulo,.jogos h2{grid-column:1 / -1}
+  .jogos-a{grid-column:1}
+  .jogos-b{grid-column:2}
+  .jogos-b .sub-titulo:first-child{margin-top:0}
+  .jogos h2,.destaques h2,.historia h2,.cadastro h2{font-size:clamp(3.4rem,5vw,4.6rem)}
+  .prox-card{padding:30px 28px}
+  .prox-card h3{font-size:2.1rem}
+
+  .destaques{padding:80px 0 88px}
+  .destaques .miolo{display:grid;grid-template-columns:1fr 1.1fr;column-gap:48px;align-items:start}
+  .destaques .rotulo,.destaques h2,.destaques .sub{grid-column:1 / -1}
+  #destaques-corpo{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start}
+  #destaques-corpo .vazio{grid-column:1 / -1}
+  #destaques-corpo .dest-cards{grid-template-columns:1fr}
+  #destaques-corpo .tab-rolagem{margin-top:0}
+
+  .historia{padding:96px 0}
+  .historia .miolo{display:grid;grid-template-columns:1.05fr 1fr;column-gap:64px;align-items:start}
+  .historia .rotulo,.historia h2,.historia .fecho{grid-column:1 / -1}
+  .historia .passos{grid-column:1;margin-top:40px}
+  .historia .fotos{grid-column:2;margin:40px 0 0;grid-template-columns:1fr 1fr}
+  .historia .fotos img{aspect-ratio:4/5;max-height:none}
+  .historia .fecho{font-size:2.2rem;margin-top:48px}
+  .passo p{font-size:1.1rem}
+
+  .cadastro{padding:96px 0 104px}
+  .cadastro .miolo{display:grid;grid-template-columns:.9fr 1.1fr;column-gap:72px;align-items:start}
+  .cad-esq{position:static}
+  .cadastro form{margin-top:0}
+  .cadastro .frase.pequena{margin-bottom:36px}
+  .carta3d{width:260px}
+
+  .dica3d{font-size:.9rem}
+}
+@media(min-width:1500px){
+  .capa-in{max-width:1400px}
+  .miolo{max-width:1240px}
+}
