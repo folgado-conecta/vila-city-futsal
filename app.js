@@ -61,10 +61,14 @@
   } else { passos.forEach(function (p) { p.classList.add('vivo'); }); }
 
   /* ---------- Jogos e resultados: lê o CSV publicado da planilha ----------
-     Colunas (linha 1 = títulos): data | hora | adversario | local | campeonato | placar
-     data dd/mm/aaaa. placar = gols do Vila City x gols do adversário (exemplo: 4 x 2), só depois do jogo. */
+     Colunas (linha 1 = títulos): data | hora | adversario | local | campeonato | placar | penaltis | categoria
+     data dd/mm/aaaa. placar = gols do Vila City x gols do adversário (exemplo: 4 x 2), só depois do jogo.
+     penaltis só quando houve disputa (exemplo: 4 x 3). categoria: Sub 15, Sub 13... */
   var MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  var CATS = CFG.CATEGORIAS || [];
+  var ESCUDOS = CFG.ESCUDOS || {};
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function chave(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
   function csv(t) {
     var linhas = [], l = [], c = '', q = false;
     for (var i = 0; i < t.length; i++) {
@@ -82,6 +86,17 @@
     if (!url) { falha(); return; }
     fetch(url).then(function (r) { return r.text(); }).then(ok).catch(falha);
   }
+  /* filtro de categoria: botões "Todas" + uma por categoria; chama aoMudar(categoria) ('' = todas) */
+  function montaFiltro(el, aoMudar) {
+    if (!el || !CATS.length) return;
+    var ops = [''].concat(CATS);
+    el.innerHTML = ops.map(function (c, i) { return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' + (c ? esc(c) : 'Todas') + '</button>'; }).join('');
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      el.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      aoMudar(b.getAttribute('data-c'));
+    });
+  }
   var elProx = document.getElementById('proximo'), elRes = document.getElementById('lista-resultados'), elDep = document.getElementById('lista-jogos'),
       elResumo = document.getElementById('resumo'), tRes = document.getElementById('t-resultados'), tDep = document.getElementById('t-depois');
   function jogosVazio() {
@@ -95,6 +110,11 @@
     if (tipo === 'empate' && pp && pp[0] !== pp[1]) tipo = pp[0] > pp[1] ? 'vitoria' : 'derrota';
     return { a: s[0], b: s[1], tipo: tipo, pen: pp };
   }
+  function rival(j) {
+    var src = ESCUDOS[chave(j.adv)];
+    return (src ? '<img class="escudo" src="' + esc(src) + '" alt="" loading="lazy">' : '') + esc(j.adv);
+  }
+  function tag(j) { return j.cat ? '<span class="tag-cat">' + esc(j.cat) + '</span> ' : ''; }
   function cartaoJogo(j, comResultado) {
     var det = [j.hora, j.local, j.camp].filter(Boolean).map(esc).join(' · ');
     var res = resultado(j.placar, j.penaltis), selo = '';
@@ -103,39 +123,52 @@
                    (res.pen ? '<span class="pen">' + res.pen[0] + ' x ' + res.pen[1] + ' nos pênaltis</span>' : '')
                  : '<span class="placar">Resultado em breve</span>';
     }
+    var dia = ('0' + j.d.getDate()).slice(-2);
     if (j.foto) {
       return '<article class="jogo-final ' + (res ? res.tipo : '') + '"><img src="' + esc(j.foto) + '" alt="Elenco do Vila City com o troféu da final" loading="lazy">' +
-        '<div class="final-corpo">' + (j.titulo ? '<p class="final-selo">' + esc(j.titulo) + '</p>' : '') + '<h3>Vila City x ' + esc(j.adv) + '</h3><p>' +
-        ('0' + j.d.getDate()).slice(-2) + ' ' + MESES[j.d.getMonth()] + ' · ' + det + '</p>' + selo + '</div></article>';
+        '<div class="final-corpo">' + (j.titulo ? '<p class="final-selo">' + esc(j.titulo) + '</p> ' : '') + tag(j) + '<h3>Vila City x ' + rival(j) + '</h3><p>' +
+        dia + ' ' + MESES[j.d.getMonth()] + ' · ' + det + '</p>' + selo + '</div></article>';
     }
-    return '<article class="jogo ' + (res ? res.tipo : '') + '"><div class="jogo-dia"><b>' + ('0' + j.d.getDate()).slice(-2) + '</b><span>' + MESES[j.d.getMonth()] + '</span></div>' +
-      '<div><h3>Vila City x ' + esc(j.adv) + '</h3><p>' + det + '</p>' + selo + '</div></article>';
+    return '<article class="jogo ' + (res ? res.tipo : '') + '"><div class="jogo-dia"><b>' + dia + '</b><span>' + MESES[j.d.getMonth()] + '</span></div>' +
+      '<div>' + tag(j) + '<h3>Vila City x ' + rival(j) + '</h3><p>' + det + '</p>' + selo + '</div></article>';
+  }
+  function cartaoProximo(p, hoje) {
+    var dias = Math.round((p.d - hoje) / 86400000);
+    var quando = dias === 0 ? 'É hoje!' : dias === 1 ? 'É amanhã' : 'Faltam ' + dias + ' dias';
+    var det = [p.hora, p.local, p.camp].filter(Boolean).map(esc).join(' · ');
+    return '<div class="prox-card">' + (p.cat ? '<span class="tag-cat">' + esc(p.cat) + '</span>' : '') + '<p class="prox-rotulo">Próximo jogo</p><p class="prox-quando">' + quando + '</p>' +
+      '<h3>Vila City <span>x</span> ' + rival(p) + '</h3><p class="prox-data">' + ('0' + p.d.getDate()).slice(-2) + ' ' + MESES[p.d.getMonth()] + (det ? ' · ' + det : '') + '</p></div>';
   }
   function linhaJogo(o) {
     var p = String(o.data || '').trim().split('/');
-    return { d: new Date(+p[2], +p[1] - 1, +p[0]), hora: (o.hora || '').trim(), adv: (o.adversario || '').trim(), local: (o.local || '').trim(),
+    var d = new Date(+p[2], +p[1] - 1, +p[0]);
+    var m = /(\d{1,2})\s*[:hH]\s*(\d{2})?/.exec(o.hora || ''), t = d.getTime() + (m ? (+m[1] * 60 + (+m[2] || 0)) * 60000 : 0);
+    return { d: d, t: t, hora: (o.hora || '').trim(), adv: (o.adversario || '').trim(), local: (o.local || '').trim(), cat: (o.categoria || '').trim(),
              camp: (o.campeonato || '').trim(), placar: (o.placar || '').trim(), penaltis: (o.penaltis || '').trim(), titulo: o.titulo || '', foto: o.foto || '' };
   }
-  function desenhaJogos(texto) {
-    var jogos = csv(texto).slice(1).filter(function (r) { return r[0] && r[2]; }).map(function (r) {
-      return linhaJogo({ data: r[0], hora: r[1], adversario: r[2], local: r[3], campeonato: r[4], placar: r[5], penaltis: r[6] });
-    }).filter(function (j) { return !isNaN(j.d); });
-    (CFG.JOGOS_FIXOS || []).forEach(function (f) {
-      var x = linhaJogo(f);
-      var igual = jogos.some(function (j) { return j.d.getTime() === x.d.getTime() && j.adv.toLowerCase() === x.adv.toLowerCase(); });
-      if (!igual && !isNaN(x.d)) jogos.push(x);
-    });
+  var JOGOS = [], catJogos = '';
+  function desenhaJogos() {
     var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-    var futuros = jogos.filter(function (j) { return j.d >= hoje && !resultado(j.placar, j.penaltis); }).sort(function (a, b) { return a.d - b.d; });
-    var passados = jogos.filter(function (j) { return j.d < hoje || resultado(j.placar, j.penaltis); }).sort(function (a, b) { return b.d - a.d; });
-    if (!futuros.length && !passados.length) { jogosVazio(); return; }
+    var lista = JOGOS.filter(function (j) { return !catJogos || chave(j.cat) === chave(catJogos); });
+    var futuros = lista.filter(function (j) { return j.d >= hoje && !resultado(j.placar, j.penaltis); }).sort(function (a, b) { return a.t - b.t; });
+    var passados = lista.filter(function (j) { return j.d < hoje || resultado(j.placar, j.penaltis); }).sort(function (a, b) { return b.t - a.t; });
+    elProx.innerHTML = ''; elDep.innerHTML = ''; elRes.innerHTML = ''; elResumo.innerHTML = ''; tRes.hidden = true; tDep.hidden = true;
+    if (!futuros.length && !passados.length) {
+      elProx.innerHTML = '<div class="vazio"><b>Sem jogos</b>' + (catJogos ? 'Ainda não tem jogo do ' + esc(catJogos) + ' marcado.' : 'Os jogos aparecem aqui.') + '</div>';
+      return;
+    }
+    var destaques = [];
     if (futuros.length) {
-      var p = futuros[0], dias = Math.round((p.d - hoje) / 86400000);
-      var quando = dias === 0 ? 'É hoje!' : dias === 1 ? 'É amanhã' : 'Faltam ' + dias + ' dias';
-      var det = [p.hora, p.local, p.camp].filter(Boolean).map(esc).join(' · ');
-      elProx.innerHTML = '<div class="prox-card"><p class="prox-rotulo">Próximo jogo</p><p class="prox-quando">' + quando + '</p>' +
-        '<h3>Vila City <span>x</span> ' + esc(p.adv) + '</h3><p class="prox-data">' + ('0' + p.d.getDate()).slice(-2) + ' ' + MESES[p.d.getMonth()] + (det ? ' · ' + det : '') + '</p></div>';
-      var depois = futuros.slice(1, 4);
+      if (!catJogos && CATS.length > 1) {
+        /* em "Todas": o próximo jogo de cada categoria */
+        CATS.concat(['']).forEach(function (c) {
+          var j = futuros.filter(function (x) { return chave(x.cat) === chave(c); })[0];
+          if (j) destaques.push(j);
+        });
+        destaques.sort(function (a, b) { return a.t - b.t; });
+      } else { destaques.push(futuros[0]); }
+      elProx.innerHTML = destaques.map(function (p) { return cartaoProximo(p, hoje); }).join('');
+      var depois = futuros.filter(function (j) { return destaques.indexOf(j) < 0; }).slice(0, 6);
       if (depois.length) { tDep.hidden = false; elDep.innerHTML = depois.map(function (j) { return cartaoJogo(j, false); }).join(''); }
     } else {
       elProx.innerHTML = '<div class="vazio"><b>Sem jogo marcado</b>O próximo jogo aparece aqui assim que for marcado.</div>';
@@ -148,34 +181,58 @@
       elRes.innerHTML = passados.slice(0, 5).map(function (j) { return cartaoJogo(j, true); }).join('');
     }
   }
-  baixa(CFG.JOGOS_CSV, desenhaJogos, function () { if ((CFG.JOGOS_FIXOS || []).length) desenhaJogos('data,hora,adversario,local,campeonato,placar,penaltis\n'); else jogosVazio(); });
+  function carregaJogos(texto) {
+    JOGOS = csv(texto).slice(1).filter(function (r) { return r[0] && r[2]; }).map(function (r) {
+      return linhaJogo({ data: r[0], hora: r[1], adversario: r[2], local: r[3], campeonato: r[4], placar: r[5], penaltis: r[6], categoria: r[7] });
+    }).filter(function (j) { return !isNaN(j.d); });
+    (CFG.JOGOS_FIXOS || []).forEach(function (f) {
+      var x = linhaJogo(f);
+      var igual = JOGOS.some(function (j) { return j.d.getTime() === x.d.getTime() && j.adv.toLowerCase() === x.adv.toLowerCase() && chave(j.cat) === chave(x.cat); });
+      if (!igual && !isNaN(x.d)) JOGOS.push(x);
+    });
+    if (!JOGOS.length) { jogosVazio(); return; }
+    desenhaJogos();
+  }
+  montaFiltro(document.getElementById('filtro-jogos'), function (c) { catJogos = c; desenhaJogos(); });
+  baixa(CFG.JOGOS_CSV, carregaJogos, function () { if ((CFG.JOGOS_FIXOS || []).length) carregaJogos('data,hora,adversario\n'); else jogosVazio(); });
 
   /* ---------- Destaques: artilheiro e assistências ----------
-     Colunas: jogador | gols | assistencias */
-  var elDest = document.getElementById('destaques-corpo');
+     Colunas: jogador | gols | assistencias | categoria */
+  var elDest = document.getElementById('destaques-corpo'), filtroDest = document.getElementById('filtro-dest');
+  var DEST = [], catDest = '';
   function destaquesVazio() {
     elDest.innerHTML = '<div class="vazio"><b>Em breve</b>O artilheiro e o líder de assistências aparecem aqui conforme os jogos acontecem.</div>';
   }
-  function desenhaDestaques(texto) {
-    var lin = csv(texto).slice(1).filter(function (r) { return r[0] && r[0].trim(); }).map(function (r) {
-      return { n: r[0].trim(), g: parseInt(r[1], 10) || 0, a: parseInt(r[2], 10) || 0 };
-    });
-    if (!lin.length) { destaquesVazio(); return; }
-    lin.sort(function (x, y) { return y.g - x.g || y.a - x.a || x.n.localeCompare(y.n); });
+  function desenhaDestaques() {
+    var lin = DEST.filter(function (l) { return !catDest || chave(l.c) === chave(catDest); });
+    if (!lin.length) {
+      elDest.innerHTML = '<div class="vazio"><b>Sem dados</b>' + (catDest ? 'Ainda não tem destaques do ' + esc(catDest) + '.' : 'Os destaques aparecem aqui.') + '</div>';
+      return;
+    }
+    lin = lin.slice().sort(function (x, y) { return y.g - x.g || y.a - x.a || x.n.localeCompare(y.n); });
     function lider(campo) {
       var max = Math.max.apply(null, lin.map(function (l) { return l[campo]; }));
       if (max <= 0) return null;
-      return { max: max, nomes: lin.filter(function (l) { return l[campo] === max; }).map(function (l) { return esc(l.n); }).join(' e ') };
+      return { max: max, nomes: lin.filter(function (l) { return l[campo] === max; }).map(function (l) { return esc(l.n) + (!catDest && l.c ? '<small>' + esc(l.c) + '</small>' : ''); }).join(' e ') };
     }
-    var art = lider('g'), ass = lider('a');
+    var art = lider('g'), ass = lider('a'), temCat = lin.some(function (l) { return l.c; }) && !catDest;
     var cards = '<div class="dest-cards">' +
       '<div class="dest-card"><p class="dest-rotulo">Artilheiro</p><p class="dest-nome">' + (art ? art.nomes : 'A definir') + '</p><p class="dest-num">' + (art ? '<b>' + art.max + '</b> gols' : '') + '</p></div>' +
       '<div class="dest-card"><p class="dest-rotulo">Mais assistências</p><p class="dest-nome">' + (ass ? ass.nomes : 'A definir') + '</p><p class="dest-num">' + (ass ? '<b>' + ass.max + '</b> assistências' : '') + '</p></div></div>';
-    var tab = '<div class="tab-rolagem"><table class="tabela"><thead><tr><th>#</th><th>Jogador</th><th>Gols</th><th>Assist.</th></tr></thead><tbody>' +
-      lin.map(function (l, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.n) + '</td><td>' + l.g + '</td><td>' + l.a + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    var tab = '<div class="tab-rolagem"><table class="tabela"><thead><tr><th>#</th><th>Jogador</th>' + (temCat ? '<th>Cat.</th>' : '') + '<th>Gols</th><th>Assist.</th></tr></thead><tbody>' +
+      lin.map(function (l, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.n) + '</td>' + (temCat ? '<td>' + esc(l.c) + '</td>' : '') + '<td>' + l.g + '</td><td>' + l.a + '</td></tr>'; }).join('') + '</tbody></table></div>';
     elDest.innerHTML = cards + tab;
   }
-  baixa(CFG.DESTAQUES_CSV, desenhaDestaques, destaquesVazio);
+  function carregaDestaques(texto) {
+    DEST = csv(texto).slice(1).filter(function (r) { return r[0] && r[0].trim(); }).map(function (r) {
+      return { n: r[0].trim(), g: parseInt(r[1], 10) || 0, a: parseInt(r[2], 10) || 0, c: (r[3] || '').trim() };
+    });
+    if (!DEST.length) { destaquesVazio(); return; }
+    if (filtroDest) filtroDest.hidden = false;
+    desenhaDestaques();
+  }
+  montaFiltro(filtroDest, function (c) { catDest = c; desenhaDestaques(); });
+  baixa(CFG.DESTAQUES_CSV, carregaDestaques, destaquesVazio);
 
   /* ---------- Cadastro: abre o WhatsApp da equipe com a mensagem pronta ---------- */
   var form = document.getElementById('form');
