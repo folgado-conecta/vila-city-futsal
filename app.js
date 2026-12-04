@@ -264,7 +264,7 @@
     });
     if (!form.confirmo.checked) { ok = false; }
     if (!ok) { msg('Falta preencher alguma coisa. Confere os campos e a caixinha de confirmação.', 'erro'); return; }
-    var url = 'https://wa.me/' + (CFG.WHATSAPP || '5585996015110') + '?text=' + encodeURIComponent(textoZap(form));
+    var url = 'https://wa.me/' + (CFG.WHATSAPP || '5585999777039') + '?text=' + encodeURIComponent(textoZap(form));
     msg('Abrindo o WhatsApp da equipe. É só apertar enviar lá.', 'ok');
     status.insertAdjacentHTML('beforeend', ' <a class="link-zap" href="' + url + '" target="_blank" rel="noopener">Se não abriu, toca aqui.</a>');
     var w = window.open(url, '_blank', 'noopener');

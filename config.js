@@ -1,7 +1,7 @@
 // Ligações do site. Passo a passo no LEIA-ME.md.
 window.VILA = {
   // WhatsApp da equipe, só números, com 55 e DDD. Recebe os cadastros.
-  WHATSAPP: '5585996015110',
+  WHATSAPP: '5585999777039',
   // CSV publicado da planilha de jogos (Arquivo > Compartilhar > Publicar na Web > CSV).
   JOGOS_CSV: '',
   // CSV publicado da planilha de destaques (artilheiro e assistências).
