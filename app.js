@@ -17,8 +17,24 @@
       }
     }
   }
-  function jaViu() { try { return sessionStorage.getItem('vc-campeao') === '1'; } catch (e) { return false; } }
-  function marcaViu() { try { sessionStorage.setItem('vc-campeao', '1'); } catch (e) {} }
+  var M = CFG.MANCHETE;
+  function jaViu() { try { return sessionStorage.getItem('vc-campeao') === (M && M.id); } catch (e) { return false; } }
+  function marcaViu() { try { sessionStorage.setItem('vc-campeao', M.id); } catch (e) {} }
+  function escM(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function montaManchete() {
+    var box = document.getElementById('camp-conteudo');
+    if (!box || !M) return false;
+    var f = M.fotos || [];
+    function foto(x, cls) { return x ? '<figure class="mf ' + cls + '"><img src="' + escM(x.src) + '" alt="' + escM(x.alt) + '">' + (x.cat ? '<figcaption>' + escM(x.cat) + '</figcaption>' : '') + '</figure>' : ''; }
+    box.innerHTML =
+      '<p class="camp-rotulo">' + escM(M.rotulo) + '</p>' +
+      '<h2>' + escM(M.titulo) + '</h2>' +
+      '<div class="mont">' + foto(f[0], 'mf-g') + foto(f[1], 'mf-p') + foto(f[2], 'mf-p') + '</div>' +
+      '<ul class="camp-res">' + (M.resumo || []).map(function (r) { return '<li><b>' + escM(r.cat) + '</b><span>' + escM(r.txt) + '</span><small>' + escM(r.det) + '</small></li>'; }).join('') + '</ul>' +
+      '<button id="camp-entrar" type="button" class="btn principal">' + escM(M.botao || 'Entrar no site') + '</button>';
+    return true;
+  }
+  if (!montaManchete()) camp = null;
   /* A tela de campeão já fica por baixo da abertura enquanto ela some, assim não aparece o site no meio. */
   function preparaCampeao() {
     if (!camp || jaViu()) return false;

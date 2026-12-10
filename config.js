@@ -17,6 +17,22 @@ window.VILA = {
     'ags futsal': 'img/escudo-ags.webp',
     'alto alegre': 'img/escudo-alto-alegre.webp'
   },
+  // Manchete da abertura. Para trocar: novas fotos em img/ (manchete-1, 2, 3), novo texto aqui e um novo "id".
+  MANCHETE: {
+    id: 'copa-ferias-dia-1',
+    rotulo: 'Copa Férias de Futsal Base · 10 de dezembro',
+    titulo: 'Estreia com cara de campeão',
+    resumo: [
+      { cat: 'Sub 15', txt: '2 vitórias', det: '3 x 0 União Futsal e 6 x 2 GP Academy' },
+      { cat: 'Sub 13', txt: '1 empate', det: '2 x 2 União Futsal' }
+    ],
+    fotos: [
+      { src: 'img/manchete-1.webp', cat: 'Sub 15', alt: 'Elenco do Vila City Sub 15 posando antes do jogo no Ginásio Dom Bosco' },
+      { src: 'img/manchete-2.webp', cat: 'Sub 15', alt: 'Time do Vila City Sub 15 em fila, antes da partida' },
+      { src: 'img/manchete-3.webp', cat: 'Sub 13', alt: 'Time do Vila City Sub 13 com o uniforme branco e vinho' }
+    ],
+    botao: 'Entrar no site'
+  },
   // Jogos que já ficam no site, sem depender da planilha (dados passados pelo cliente).
   JOGOS_FIXOS: [
     { data: '28/11/2026', hora: '08:30', adversario: 'Instituto Cumbuco Bom de Bola', local: 'Ginásio Piamarta',

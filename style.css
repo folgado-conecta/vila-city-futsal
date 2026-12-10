@@ -103,11 +103,21 @@ h1 span{color:var(--vermelho)}
 .camp-fundo{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(224,18,28,.7),transparent 62%),radial-gradient(ellipse at 50% 100%,rgba(209,168,79,.28),transparent 55%),var(--preto)}
 .camp-conteudo{position:relative;max-width:560px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top,0px)) 20px calc(34px + env(safe-area-inset-bottom,0px));text-align:center;display:grid;gap:14px;justify-items:center}
 .camp-rotulo{font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:.8rem;color:var(--ouro)}
-#campeao h2{font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:clamp(4.2rem,24vw,7rem);line-height:.9;color:#fff;text-shadow:0 6px 40px rgba(224,18,28,.8)}
-.camp-sub{font-family:var(--titulo);text-transform:uppercase;font-size:1.5rem;letter-spacing:.08em;color:var(--ouro)}
-.camp-foto{width:100%;background:#fff;padding:9px;border-radius:6px;box-shadow:0 18px 44px rgba(0,0,0,.6);margin-top:6px}
-.camp-foto img{width:100%;height:auto;border-radius:3px}
-.camp-final{color:var(--suave);max-width:36ch}
+#campeao h2{font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,13vw,4.4rem);line-height:.95;color:#fff;text-shadow:0 6px 40px rgba(224,18,28,.8)}
+.mont{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.mf{position:relative;background:#fff;padding:6px;border-radius:6px;box-shadow:0 14px 36px rgba(0,0,0,.6)}
+.mf img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.mf-g{grid-column:1/-1;transform:rotate(-1deg)}
+.mf-g img{aspect-ratio:3/2}
+.mf-p img{aspect-ratio:1/1}
+.mf-p:nth-of-type(2){transform:rotate(1.2deg)}
+.mf-p:nth-of-type(3){transform:rotate(-.8deg)}
+.mf figcaption{position:absolute;left:12px;bottom:12px;background:var(--vermelho);color:#fff;font-family:var(--titulo);text-transform:uppercase;letter-spacing:.06em;font-size:1rem;padding:3px 10px 1px;border-radius:3px}
+.camp-res{list-style:none;display:grid;gap:8px;width:100%;margin-top:4px}
+.camp-res li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:10px 14px}
+.camp-res b{grid-row:1/3;font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:1.5rem;color:var(--ouro);letter-spacing:.04em}
+.camp-res span{font-weight:700;text-transform:uppercase;font-size:1.05rem;color:#fff}
+.camp-res small{color:var(--suave);font-size:.9rem}
 #campeao .btn{width:100%;max-width:360px;margin-top:6px}
 .titulo-chip{display:inline-block;margin:10px 0 0 6px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:#161315;background:var(--ouro);border-radius:999px;padding:6px 12px}
 
@@ -325,4 +335,14 @@ small{color:var(--suave);font-size:.88rem}
 @media(min-width:1500px){
   .capa-in{max-width:1400px}
   .miolo{max-width:1240px}
+}
+@media(min-width:900px){
+  #campeao .camp-conteudo{max-width:940px;gap:16px}
+  #campeao h2{font-size:4.6rem}
+  .mont{grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:12px}
+  .mf-g{grid-column:1;grid-row:1/3;display:flex}
+  .mf-g img{aspect-ratio:auto}
+  .mf-p img{aspect-ratio:3/2}
+  .camp-res{grid-template-columns:1fr 1fr}
+  #campeao .btn{max-width:360px}
 }
