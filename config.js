@@ -28,7 +28,7 @@ window.VILA = {
     ],
     fotos: [
       { src: 'img/manchete-1.webp', cat: 'Sub 15', alt: 'Elenco do Vila City Sub 15 posando antes do jogo no Ginásio Dom Bosco' },
-      { src: 'img/manchete-3.webp', cat: 'Sub 15', alt: 'Time do Vila City Sub 15 em fila, antes da partida' },
+      { src: 'img/manchete-3.webp', cat: 'Sub 15', alt: 'Time do Vila City Sub 15 com o uniforme branco e vinho' },
       { src: 'img/manchete-2.webp', cat: 'Sub 13', alt: 'Time do Vila City Sub 13 posando antes do jogo no Ginásio Dom Bosco' }
     ],
     botao: 'Entrar no site'
