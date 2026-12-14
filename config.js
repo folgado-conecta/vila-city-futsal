@@ -4,8 +4,6 @@ window.VILA = {
   WHATSAPP: '5585999777039',
   // CSV publicado da planilha de jogos (Arquivo > Compartilhar > Publicar na Web > CSV).
   JOGOS_CSV: '',
-  // CSV publicado da planilha de destaques (artilheiro e assistências).
-  DESTAQUES_CSV: '',
   // Categorias que aparecem nos filtros.
   CATEGORIAS: ['Sub 15', 'Sub 13'],
   // Logo do Vila City nos confrontos.
@@ -32,6 +30,11 @@ window.VILA = {
     ],
     botao: 'Entrar no site'
   },
+  // Barra de notícias do topo, passam uma de cada vez. Troque o texto a cada novidade.
+  NOTICIAS: [
+    { txt: 'Sub 15 é campeão da Copa Férias de Futsal Base: 3 x 0 no Alto Alegre na final' },
+    { txt: 'Sub 13 é campeão da Copa Férias de Futsal Base: 3 x 0 no União Futsal na final' }
+  ],
   // Títulos do time (o mais novo primeiro). Para somar um: nova foto em img/ e uma linha aqui.
   TITULOS: [
     { ano: '2026', competicao: 'Copa Férias de Futsal Base', categoria: 'Sub 15', detalhe: 'Final: 3 x 0 Alto Alegre', foto: 'img/final-sub15.webp', alt: 'Elenco do Vila City Sub 15, campeão da Copa Férias de Futsal Base' },

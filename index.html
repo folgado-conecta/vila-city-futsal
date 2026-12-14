@@ -45,7 +45,6 @@
   <a href="#inicio" class="marca" aria-label="Vila City Futsal, início"><img src="img/logo.webp" alt="" width="40" height="40"></a>
   <nav aria-label="Seções">
     <a href="#jogos">Jogos</a>
-    <a href="#destaques">Destaques</a>
     <a href="#titulos">Títulos</a>
     <a href="#historia">História</a>
     <a href="#cadastro" class="entrar">Entrar</a>
@@ -53,6 +52,12 @@
 </header>
 
 <main>
+
+<!-- NOTÍCIAS: passam uma de cada vez (lista NOTICIAS no config.js) -->
+<aside class="noticias" id="noticias" aria-label="Notícias do Vila City" hidden>
+  <span class="not-rotulo">Notícias</span>
+  <a class="not-texto" id="not-texto" href="#titulos" aria-live="polite"></a>
+</aside>
 
 <!-- INÍCIO -->
 <section class="capa" id="inicio">
@@ -109,17 +114,6 @@
     <h3 class="sub-titulo" id="t-depois" hidden>Depois</h3>
     <div id="lista-jogos" class="lista-jogos"></div>
     </div>
-  </div>
-</section>
-
-<!-- DESTAQUES: artilheiro e assistências, de uma planilha -->
-<section class="destaques" id="destaques">
-  <div class="miolo">
-    <p class="rotulo">Os melhores do ano</p>
-    <h2>Destaques</h2>
-    <p class="sub">Gols e assistências de cada atleta, atualizados ao longo da temporada.</p>
-    <div class="filtro" id="filtro-dest" role="group" aria-label="Filtrar destaques por categoria" hidden></div>
-    <div id="destaques-corpo" aria-live="polite"></div>
   </div>
 </section>
 

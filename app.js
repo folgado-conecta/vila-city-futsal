@@ -8,7 +8,7 @@
   var camp = document.getElementById('campeao');
   var redes = document.getElementById('redes');
   function libera() {
-    document.body.classList.remove('travado'); iniciaBola();
+    document.body.classList.remove('travado'); iniciaBola(); iniciaNoticias();
     if (redes) {
       redes.hidden = false;
       var cad = document.getElementById('cadastro');
@@ -18,6 +18,17 @@
     }
   }
   var M = CFG.MANCHETE;
+  /* ---------- Barra de notícias: troca a cada 5 s ---------- */
+  var noticiasOn = false;
+  function iniciaNoticias() {
+    var box = document.getElementById('noticias'), tx = document.getElementById('not-texto'), N = CFG.NOTICIAS || [];
+    if (noticiasOn || !box || !tx || !N.length) return;
+    noticiasOn = true; box.hidden = false;
+    var i = 0;
+    function mostra() { tx.classList.remove('entra'); void tx.offsetWidth; tx.textContent = N[i].txt; tx.classList.add('entra'); }
+    mostra();
+    if (N.length > 1) setInterval(function () { i = (i + 1) % N.length; mostra(); }, 5000);
+  }
   function jaViu() { try { return sessionStorage.getItem('vc-campeao') === (M && M.id); } catch (e) { return false; } }
   function marcaViu() { try { sessionStorage.setItem('vc-campeao', M.id); } catch (e) {} }
   function escM(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -214,44 +225,6 @@
   }
   montaFiltro(document.getElementById('filtro-jogos'), function (c) { catJogos = c; desenhaJogos(); });
   baixa(CFG.JOGOS_CSV, carregaJogos, function () { if ((CFG.JOGOS_FIXOS || []).length) carregaJogos('data,hora,adversario\n'); else jogosVazio(); });
-
-  /* ---------- Destaques: artilheiro e assistências ----------
-     Colunas: jogador | gols | assistencias | categoria */
-  var elDest = document.getElementById('destaques-corpo'), filtroDest = document.getElementById('filtro-dest');
-  var DEST = [], catDest = '';
-  function destaquesVazio() {
-    elDest.innerHTML = '<div class="vazio"><b>Em breve</b>O artilheiro e o líder de assistências aparecem aqui conforme os jogos acontecem.</div>';
-  }
-  function desenhaDestaques() {
-    var lin = DEST.filter(function (l) { return !catDest || chave(l.c) === chave(catDest); });
-    if (!lin.length) {
-      elDest.innerHTML = '<div class="vazio"><b>Sem dados</b>' + (catDest ? 'Ainda não tem destaques do ' + esc(catDest) + '.' : 'Os destaques aparecem aqui.') + '</div>';
-      return;
-    }
-    lin = lin.slice().sort(function (x, y) { return y.g - x.g || y.a - x.a || x.n.localeCompare(y.n); });
-    function lider(campo) {
-      var max = Math.max.apply(null, lin.map(function (l) { return l[campo]; }));
-      if (max <= 0) return null;
-      return { max: max, nomes: lin.filter(function (l) { return l[campo] === max; }).map(function (l) { return esc(l.n) + (!catDest && l.c ? '<small>' + esc(l.c) + '</small>' : ''); }).join(' e ') };
-    }
-    var art = lider('g'), ass = lider('a'), temCat = lin.some(function (l) { return l.c; }) && !catDest;
-    var cards = '<div class="dest-cards">' +
-      '<div class="dest-card"><p class="dest-rotulo">Artilheiro</p><p class="dest-nome">' + (art ? art.nomes : 'A definir') + '</p><p class="dest-num">' + (art ? '<b>' + art.max + '</b> gols' : '') + '</p></div>' +
-      '<div class="dest-card"><p class="dest-rotulo">Mais assistências</p><p class="dest-nome">' + (ass ? ass.nomes : 'A definir') + '</p><p class="dest-num">' + (ass ? '<b>' + ass.max + '</b> assistências' : '') + '</p></div></div>';
-    var tab = '<div class="tab-rolagem"><table class="tabela"><thead><tr><th>#</th><th>Jogador</th>' + (temCat ? '<th>Cat.</th>' : '') + '<th>Gols</th><th>Assist.</th></tr></thead><tbody>' +
-      lin.map(function (l, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.n) + '</td>' + (temCat ? '<td>' + esc(l.c) + '</td>' : '') + '<td>' + l.g + '</td><td>' + l.a + '</td></tr>'; }).join('') + '</tbody></table></div>';
-    elDest.innerHTML = cards + tab;
-  }
-  function carregaDestaques(texto) {
-    DEST = csv(texto).slice(1).filter(function (r) { return r[0] && r[0].trim(); }).map(function (r) {
-      return { n: r[0].trim(), g: parseInt(r[1], 10) || 0, a: parseInt(r[2], 10) || 0, c: (r[3] || '').trim() };
-    });
-    if (!DEST.length) { destaquesVazio(); return; }
-    if (filtroDest) filtroDest.hidden = false;
-    desenhaDestaques();
-  }
-  montaFiltro(filtroDest, function (c) { catDest = c; desenhaDestaques(); });
-  baixa(CFG.DESTAQUES_CSV, carregaDestaques, destaquesVazio);
 
   /* ---------- Cadastro: abre o WhatsApp da equipe com a mensagem pronta ---------- */
   var form = document.getElementById('form');
