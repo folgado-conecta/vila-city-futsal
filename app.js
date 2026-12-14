@@ -29,7 +29,7 @@
     box.innerHTML =
       '<p class="camp-rotulo">' + escM(M.rotulo) + '</p>' +
       '<h2>' + escM(M.titulo) + '</h2>' +
-      '<div class="mont">' + foto(f[0], 'mf-g') + foto(f[1], 'mf-p') + foto(f[2], 'mf-p') + '</div>' +
+      '<div class="mont' + (f.length === 2 ? ' dois' : '') + '">' + (f.length === 2 ? foto(f[0], 'mf-d') + foto(f[1], 'mf-d') : foto(f[0], 'mf-g') + foto(f[1], 'mf-p') + foto(f[2], 'mf-p')) + '</div>' +
       '<ul class="camp-res">' + (M.resumo || []).map(function (r) { return '<li><b>' + escM(r.cat) + '</b><span>' + escM(r.txt) + '</span><small>' + escM(r.det) + '</small></li>'; }).join('') + '</ul>' +
       '<button id="camp-entrar" type="button" class="btn principal">' + escM(M.botao || 'Entrar no site') + '</button>';
     return true;
@@ -144,7 +144,7 @@
     }
     var dia = ('0' + j.d.getDate()).slice(-2);
     if (j.foto) {
-      return '<article class="jogo-final ' + (res ? res.tipo : '') + '"><img src="' + esc(j.foto) + '" alt="Elenco do Vila City com o troféu da final" loading="lazy">' +
+      return '<article class="jogo-final ' + (res ? res.tipo : '') + '"><img src="' + esc(j.foto) + '" alt="Elenco do Vila City" loading="lazy">' +
         '<div class="final-corpo">' + (j.titulo ? '<p class="final-selo">' + esc(j.titulo) + '</p> ' : '') + tag(j) + '<h3>Vila City x ' + rival(j) + '</h3><p>' +
         dia + ' ' + MESES[j.d.getMonth()] + ' · ' + det + '</p>' + selo + '</div></article>';
     }
@@ -197,7 +197,7 @@
       passados.forEach(function (j) { var r = resultado(j.placar, j.penaltis); if (r) { if (r.tipo === 'vitoria') v++; else if (r.tipo === 'empate') e++; else d2++; } });
       if (v + e + d2) elResumo.innerHTML = '<span class="chip vitoria"><b>' + v + '</b> ' + (v === 1 ? 'vitória' : 'vitórias') + '</span><span class="chip empate"><b>' + e + '</b> ' + (e === 1 ? 'empate' : 'empates') + '</span><span class="chip derrota"><b>' + d2 + '</b> ' + (d2 === 1 ? 'derrota' : 'derrotas') + '</span>';
       tRes.hidden = false;
-      elRes.innerHTML = passados.slice(0, 5).map(function (j) { return cartaoJogo(j, true); }).join('');
+      elRes.innerHTML = passados.slice(0, 8).map(function (j) { return cartaoJogo(j, true); }).join('');
     }
   }
   function carregaJogos(texto) {

@@ -336,7 +336,15 @@ small{color:var(--suave);font-size:.88rem}
   .capa-in{max-width:1400px}
   .miolo{max-width:1240px}
 }
+.mont.dois .mf{transform:none}
+.mont.dois .mf:first-child{transform:rotate(-1deg)}
+.mont.dois .mf:last-child{transform:rotate(1deg)}
+.mont.dois{grid-template-columns:3fr 2fr}
+.mf-d img{aspect-ratio:auto;height:230px;object-position:50% 40%}
 @media(min-width:900px){
+  .mont.dois{grid-template-columns:3fr 2fr}
+  .mf-d img{aspect-ratio:auto;height:100%}
+  
   #campeao .camp-conteudo{max-width:940px;gap:16px}
   #campeao h2{font-size:3.8rem;max-width:none}
   .mont{grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:12px}

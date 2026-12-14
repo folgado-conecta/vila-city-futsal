@@ -19,17 +19,16 @@ window.VILA = {
   },
   // Manchete da abertura. Para trocar: novas fotos em img/ (manchete-1, 2, 3), novo texto aqui e um novo "id".
   MANCHETE: {
-    id: 'copa-ferias-dia-1',
-    rotulo: 'Copa Férias de Futsal Base · 10 de dezembro',
-    titulo: 'Estreia com cara de campeão',
+    id: 'copa-ferias-campeoes',
+    rotulo: 'Copa Férias de Futsal Base · 12 de dezembro',
+    titulo: 'Dois campeões na Copa Férias',
     resumo: [
-      { cat: 'Sub 15', txt: '2 vitórias', det: '3 x 0 União Futsal e 6 x 2 GP Academy' },
-      { cat: 'Sub 13', txt: '1 empate', det: '2 x 2 União Futsal' }
+      { cat: 'Sub 15', txt: 'Campeão', det: 'Final: 3 x 0 Alto Alegre' },
+      { cat: 'Sub 13', txt: 'Campeão', det: 'Final: 3 x 0 União Futsal' }
     ],
     fotos: [
-      { src: 'img/manchete-1.webp', cat: 'Sub 15', alt: 'Elenco do Vila City Sub 15 posando antes do jogo no Ginásio Dom Bosco' },
-      { src: 'img/manchete-3.webp', cat: 'Sub 15', alt: 'Time do Vila City Sub 15 com o uniforme branco e vinho' },
-      { src: 'img/manchete-2.webp', cat: 'Sub 13', alt: 'Time do Vila City Sub 13 posando antes do jogo no Ginásio Dom Bosco' }
+      { src: 'img/manchete-1.webp', cat: 'Sub 15', alt: 'Elenco do Vila City Sub 15, campeão da Copa Férias de Futsal Base' },
+      { src: 'img/manchete-2.webp', cat: 'Sub 13', alt: 'Elenco do Vila City Sub 13, campeão da Copa Férias de Futsal Base' }
     ],
     botao: 'Entrar no site'
   },
@@ -41,8 +40,11 @@ window.VILA = {
     { data: '10/12/2026', hora: '09:00', adversario: 'União Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', placar: '3 x 0', categoria: 'Sub 15' },
     { data: '10/12/2026', hora: '12:20', adversario: 'União Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', placar: '2 x 2', categoria: 'Sub 13' },
     { data: '10/12/2026', hora: '16:30', adversario: 'GP Academy', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', placar: '6 x 2', categoria: 'Sub 15' },
-    { data: '11/12/2026', hora: '09:00', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 13' },
-    { data: '11/12/2026', hora: '13:10', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 15' },
-    { data: '11/12/2026', hora: '15:40', adversario: 'Alto Alegre', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', categoria: 'Sub 13' }
+    { data: '11/12/2026', hora: '09:00', adversario: 'AGS Futsal', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', placar: '3 x 0', categoria: 'Sub 13' },
+    { data: '11/12/2026', hora: '13:10', adversario: 'Alto Alegre', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', placar: '6 x 2', categoria: 'Sub 15' },
+    { data: '11/12/2026', hora: '15:40', adversario: 'Alto Alegre', local: 'Ginásio Dom Bosco', campeonato: 'Copa Férias de Futsal Base', placar: '7 x 0', categoria: 'Sub 13' },
+    { data: '12/12/2026', adversario: 'Alto Alegre', campeonato: 'Final da Copa Férias de Futsal Base', placar: '3 x 0', categoria: 'Sub 15', titulo: 'Campeão', foto: 'img/final-sub15.webp' },
+    { data: '12/12/2026', adversario: 'União Futsal', campeonato: 'Final da Copa Férias de Futsal Base', placar: '3 x 0', categoria: 'Sub 13', titulo: 'Campeão', foto: 'img/final-sub13.webp' },
+    { data: '12/12/2026', adversario: 'GP Academy', campeonato: 'Semifinal da Copa Férias de Futsal Base', placar: '8 x 2', categoria: 'Sub 13' }
   ]
 };
