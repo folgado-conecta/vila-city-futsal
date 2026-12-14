@@ -420,7 +420,7 @@
     if (!el || !T.length) { if (sec) sec.hidden = true; var lk = document.querySelector('.topo nav a[href="#titulos"]'); if (lk) lk.hidden = true; return; }
     el.innerHTML = T.map(function (t, i) {
       return '<article class="tit-slide" aria-label="' + (i + 1) + ' de ' + T.length + '">' +
-        (t.foto ? '<div class="tit-img"><img src="' + esc(t.foto) + '" alt="' + esc(t.alt || t.competicao) + '"' + (i ? ' loading="lazy"' : '') + '></div>' : '') +
+        (t.foto ? '<div class="tit-img"><img src="' + esc(t.foto) + '" alt="' + esc(t.alt || t.competicao) + '"></div>' : '') +
         '<p class="tit-selo">Campeão ' + esc(t.ano) + '</p><h3>' + esc(t.competicao) + '</h3>' +
         (t.categoria ? '<span class="tit-cat">' + esc(t.categoria) + '</span>' : '') + (t.detalhe ? '<p class="tit-det">' + esc(t.detalhe) + '</p>' : '') + '</article>';
     }).join('');
