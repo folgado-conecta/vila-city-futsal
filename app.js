@@ -441,6 +441,19 @@
     document.getElementById('tit-ant').addEventListener('click', function () { vai(atual - 1); });
     document.getElementById('tit-prox').addEventListener('click', function () { vai(atual + 1); });
     el.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { vai(atual + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { vai(atual - 1); e.preventDefault(); } });
+    /* rola sozinho: avanca a cada 3,5 s, volta ao comeco no fim, para quando a pessoa mexe e quando sai da tela */
+    var visivel = false, pausaAte = 0, reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pausa(ms) { pausaAte = Date.now() + ms; }
+    ['touchstart', 'pointerdown', 'wheel', 'keydown', 'focusin'].forEach(function (ev) { el.addEventListener(ev, function () { pausa(9000); }, { passive: true }); });
+    document.getElementById('tit-ant').addEventListener('click', function () { pausa(9000); });
+    document.getElementById('tit-prox').addEventListener('click', function () { pausa(9000); });
+    el.addEventListener('mouseenter', function () { pausaAte = Infinity; });
+    el.addEventListener('mouseleave', function () { pausa(1500); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }, { threshold: 0.35 }).observe(sec); else visivel = true;
+    if (!reduz && T.length > 1) setInterval(function () {
+      if (!visivel || document.hidden || Date.now() < pausaAte) return;
+      vai(atual + 1 >= T.length ? 0 : atual + 1);
+    }, 3500);
     window.addEventListener('load', function () { var sl = slides[0]; el.scrollLeft = sl.offsetLeft - (el.clientWidth - sl.clientWidth) / 2; });
   })();
 })();
