@@ -404,17 +404,43 @@
     }
   }
 
-  /* ---------- Títulos ---------- */
+  /* chips de títulos na capa (mesma lista do carrossel, o mais novo primeiro) */
+  (function () {
+    var box = document.getElementById('capa-titulos'), T = CFG.TITULOS || [];
+    if (!box || !T.length) return;
+    box.innerHTML = '<span class="ct-rot">' + T.length + (T.length === 1 ? ' título' : ' títulos') + '</span>' +
+      T.map(function (t) { return '<span class="ct"><b>' + esc(t.ano) + '</b>' + esc(t.curto || t.competicao) + (t.categoria ? ' ' + esc(t.categoria) : '') + '</span>'; }).join('');
+    box.hidden = false;
+  })();
+
+  /* ---------- Títulos: carrossel ---------- */
   (function () {
     var el = document.getElementById('titulos-corpo'), T = CFG.TITULOS || [];
     var sec = document.getElementById('titulos');
     if (!el || !T.length) { if (sec) sec.hidden = true; var lk = document.querySelector('.topo nav a[href="#titulos"]'); if (lk) lk.hidden = true; return; }
-    el.innerHTML = T.map(function (t) {
-      return '<article class="tit-card">' + (t.foto ? '<img src="' + esc(t.foto) + '" alt="' + esc(t.alt || t.competicao) + '" loading="lazy">' : '') +
-        '<div class="tit-corpo"><p class="tit-selo">Campeão ' + esc(t.ano) + '</p><h3>' + esc(t.competicao) + '</h3>' +
-        (t.categoria ? '<span class="tag-cat">' + esc(t.categoria) + '</span>' : '') + (t.detalhe ? '<p>' + esc(t.detalhe) + '</p>' : '') + '</div></article>';
+    el.innerHTML = T.map(function (t, i) {
+      return '<article class="tit-slide" aria-label="' + (i + 1) + ' de ' + T.length + '">' +
+        (t.foto ? '<div class="tit-img"><img src="' + esc(t.foto) + '" alt="' + esc(t.alt || t.competicao) + '"' + (i ? ' loading="lazy"' : '') + '></div>' : '') +
+        '<p class="tit-selo">Campeão ' + esc(t.ano) + '</p><h3>' + esc(t.competicao) + '</h3>' +
+        (t.categoria ? '<span class="tit-cat">' + esc(t.categoria) + '</span>' : '') + (t.detalhe ? '<p class="tit-det">' + esc(t.detalhe) + '</p>' : '') + '</article>';
     }).join('');
     var s = document.getElementById('titulos-sub');
     if (s) s.textContent = T.length + (T.length === 1 ? ' título' : ' títulos') + ' conquistados pelo Vila City.';
+    var slides = el.children, pontos = document.getElementById('tit-pontos'), atual = 0;
+    pontos.innerHTML = T.map(function (_, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('');
+    function vai(i) {
+      i = Math.max(0, Math.min(T.length - 1, i));
+      var sl = slides[i]; el.scrollTo({ left: sl.offsetLeft - (el.clientWidth - sl.clientWidth) / 2, behavior: 'smooth' });
+    }
+    function acha() {
+      var c = el.scrollLeft + el.clientWidth / 2, melhor = 0, d = 1e9;
+      for (var i = 0; i < slides.length; i++) { var m = Math.abs(slides[i].offsetLeft + slides[i].clientWidth / 2 - c); if (m < d) { d = m; melhor = i; } }
+      if (melhor !== atual) { atual = melhor; Array.prototype.forEach.call(pontos.children, function (p, k) { p.className = k === atual ? 'on' : ''; }); }
+    }
+    el.addEventListener('scroll', function () { window.requestAnimationFrame(acha); }, { passive: true });
+    document.getElementById('tit-ant').addEventListener('click', function () { vai(atual - 1); });
+    document.getElementById('tit-prox').addEventListener('click', function () { vai(atual + 1); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { vai(atual + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { vai(atual - 1); e.preventDefault(); } });
+    window.addEventListener('load', function () { var sl = slides[0]; el.scrollLeft = sl.offsetLeft - (el.clientWidth - sl.clientWidth) / 2; });
   })();
 })();

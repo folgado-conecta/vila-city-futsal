@@ -355,22 +355,6 @@ small{color:var(--suave);font-size:.88rem}
   #campeao .btn{max-width:360px}
 }
 
-/* Títulos */
-.titulos{padding:56px 0 64px;background:linear-gradient(180deg,var(--preto),var(--vinho) 60%,var(--preto))}
-.titulos[hidden]{display:none}
-.titulos h2{font-size:clamp(2.2rem,10vw,3.4rem);color:#fff}
-.tit-grade{display:grid;gap:16px;margin-top:24px}
-.tit-card{background:var(--grafite);border:2px solid var(--ouro);border-radius:16px;overflow:hidden}
-.tit-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
-.tit-corpo{padding:14px 16px 18px;display:grid;gap:6px;justify-items:start}
-.tit-selo{font-family:var(--titulo);text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;color:var(--ouro)}
-.tit-corpo h3{font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:1.5rem;line-height:1.1;color:#fff}
-.tit-corpo p:last-child{color:var(--suave);font-size:.92rem}
-@media(min-width:900px){
-  .titulos{padding:80px 0 88px}
-  .tit-grade{grid-template-columns:repeat(3,1fr);gap:24px}
-  .tit-card:nth-child(n+4){}
-}
 @media(max-width:480px){
   .topo{padding:0 10px}
   .marca img{width:34px;height:34px}
@@ -389,3 +373,44 @@ small{color:var(--suave);font-size:.88rem}
 @keyframes notEntra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(min-width:900px){.noticias{min-height:56px}.not-rotulo{padding:0 22px;font-size:1.1rem}.not-texto{padding:8px 32px;font-size:1.05rem}.noticias+.capa{padding-top:60px}}
 @media(prefers-reduced-motion:reduce){.not-texto.entra{animation:none}}
+
+/* Títulos: carrossel em fundo dourado */
+.titulos{padding:56px 0 52px;color:#1a1204;background:radial-gradient(ellipse 80% 60% at 50% 38%,#f6e2a0 0%,#e0b955 38%,#b98a2e 72%,#8a6420 100%);overflow:hidden}
+.titulos[hidden]{display:none}
+.titulos .rotulo{color:#4a0a0d;border-top-color:var(--vermelho)}
+.titulos h2{font-size:clamp(2.2rem,10vw,3.4rem);color:#1a1204}
+.titulos .sub{color:#3a2a08}
+.tit-car{position:relative;margin-top:22px}
+.tit-pista{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 10px;overscroll-behavior-x:contain}
+.tit-pista::-webkit-scrollbar{display:none}
+.tit-pista:focus-visible{outline:2px solid #1a1204;outline-offset:-2px}
+.tit-slide{flex:none;width:min(74vw,330px);scroll-snap-align:center;text-align:center;display:grid;justify-items:center;gap:6px;padding:0 4px}
+.tit-slide:first-child{margin-left:calc(50vw - min(74vw,330px)/2 - 14px)}
+.tit-slide:last-child{margin-right:calc(50vw - min(74vw,330px)/2 - 14px)}
+.tit-img{width:100%;aspect-ratio:4/5;display:grid;place-items:center}
+.tit-img img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;filter:drop-shadow(0 18px 22px rgba(40,20,0,.55))}
+.tit-selo{font-family:var(--titulo);text-transform:uppercase;letter-spacing:.1em;font-size:1.05rem;color:#7a0d12;margin-top:6px}
+.tit-slide h3{font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:1.6rem;line-height:1.08;color:#1a1204}
+.tit-cat{background:#1a1204;color:#f3d98a;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+.tit-det{color:#3a2a08;font-size:.9rem;max-width:30ch}
+.tit-seta{position:absolute;top:36%;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(26,18,4,.82);color:#f3d98a;font-size:2rem;line-height:1;cursor:pointer;display:none}
+.tit-seta.ant{left:10px}.tit-seta.prox{right:10px}
+.tit-pontos{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.tit-pontos i{width:9px;height:9px;border-radius:50%;background:rgba(26,18,4,.35);transition:all .25s}
+.tit-pontos i.on{background:#1a1204;width:24px;border-radius:6px}
+@media(min-width:900px){
+  .titulos{padding:80px 0 72px}
+  .tit-seta{display:block}
+  .tit-slide{width:340px}
+  .tit-slide:first-child{margin-left:calc(50vw - 170px - 14px)}
+  .tit-slide:last-child{margin-right:calc(50vw - 170px - 14px)}
+}
+
+/* Títulos na capa */
+.capa-titulos{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;text-decoration:none;max-width:34rem}
+.capa-titulos[hidden]{display:none}
+.ct-rot,.ct{display:inline-flex;align-items:center;border-radius:999px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem;line-height:1;white-space:nowrap}
+.ct-rot{color:var(--ouro);border:1.5px solid var(--ouro);padding:7px 11px}
+.ct{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(209,168,79,.55);padding:0 11px 0 0;overflow:hidden}
+.ct b{background:var(--ouro);color:#161315;padding:7px 9px;margin-right:8px;letter-spacing:.04em}
+@media(min-width:900px){.ct-rot,.ct{font-size:.78rem}.capa-titulos{gap:8px;max-width:40rem}}

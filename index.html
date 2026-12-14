@@ -64,7 +64,7 @@
   <div class="capa-in">
     <div class="capa-topo-txt">
     <p class="selo">Desde 2022</p>
-    <p class="titulo-chip">Campeão Liga Ceará Sub-15 2026</p>
+    <a class="capa-titulos" id="capa-titulos" href="#titulos" aria-label="Títulos do Vila City" hidden></a>
     <h1>Vila City <span>Futsal</span></h1>
     <p class="mais">Mais que um time, uma família.</p>
     </div>
@@ -123,8 +123,13 @@
     <p class="rotulo">Sala de troféus</p>
     <h2>Títulos</h2>
     <p class="sub" id="titulos-sub">Cada título que o Vila City ganhou.</p>
-    <div class="tit-grade" id="titulos-corpo"></div>
   </div>
+  <div class="tit-car" id="titulos-car" role="region" aria-roledescription="carrossel" aria-label="Títulos do Vila City">
+    <button type="button" class="tit-seta ant" id="tit-ant" aria-label="Título anterior">&#8249;</button>
+    <div class="tit-pista" id="titulos-corpo" tabindex="0"></div>
+    <button type="button" class="tit-seta prox" id="tit-prox" aria-label="Próximo título">&#8250;</button>
+  </div>
+  <div class="tit-pontos" id="tit-pontos" aria-hidden="true"></div>
 </section>
 
 <!-- HISTÓRIA: texto do cliente, em passos curtos -->
