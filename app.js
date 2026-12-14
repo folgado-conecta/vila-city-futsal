@@ -430,4 +430,18 @@
       setTimeout(function () { dica.classList.remove('ver'); }, 6000);
     }
   }
+
+  /* ---------- Títulos ---------- */
+  (function () {
+    var el = document.getElementById('titulos-corpo'), T = CFG.TITULOS || [];
+    var sec = document.getElementById('titulos');
+    if (!el || !T.length) { if (sec) sec.hidden = true; var lk = document.querySelector('.topo nav a[href="#titulos"]'); if (lk) lk.hidden = true; return; }
+    el.innerHTML = T.map(function (t) {
+      return '<article class="tit-card">' + (t.foto ? '<img src="' + esc(t.foto) + '" alt="' + esc(t.alt || t.competicao) + '" loading="lazy">' : '') +
+        '<div class="tit-corpo"><p class="tit-selo">Campeão ' + esc(t.ano) + '</p><h3>' + esc(t.competicao) + '</h3>' +
+        (t.categoria ? '<span class="tag-cat">' + esc(t.categoria) + '</span>' : '') + (t.detalhe ? '<p>' + esc(t.detalhe) + '</p>' : '') + '</div></article>';
+    }).join('');
+    var s = document.getElementById('titulos-sub');
+    if (s) s.textContent = T.length + (T.length === 1 ? ' título' : ' títulos') + ' conquistados pelo Vila City.';
+  })();
 })();

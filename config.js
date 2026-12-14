@@ -32,6 +32,12 @@ window.VILA = {
     ],
     botao: 'Entrar no site'
   },
+  // Títulos do time (o mais novo primeiro). Para somar um: nova foto em img/ e uma linha aqui.
+  TITULOS: [
+    { ano: '2026', competicao: 'Copa Férias de Futsal Base', categoria: 'Sub 15', detalhe: 'Final: 3 x 0 Alto Alegre', foto: 'img/final-sub15.webp', alt: 'Elenco do Vila City Sub 15, campeão da Copa Férias de Futsal Base' },
+    { ano: '2026', competicao: 'Copa Férias de Futsal Base', categoria: 'Sub 13', detalhe: 'Final: 3 x 0 União Futsal', foto: 'img/final-sub13.webp', alt: 'Elenco do Vila City Sub 13, campeão da Copa Férias de Futsal Base' },
+    { ano: '2026', competicao: 'Liga Ceará de Futsal', categoria: 'Sub 15', detalhe: 'Final: 1 x 1 com o Instituto Cumbuco Bom de Bola e 4 x 3 nos pênaltis', foto: 'img/campeao.webp', alt: 'Elenco do Vila City com o troféu e as medalhas de campeão da Liga Ceará Sub 15' }
+  ],
   // Jogos que já ficam no site, sem depender da planilha (dados passados pelo cliente).
   JOGOS_FIXOS: [
     { data: '28/11/2026', hora: '08:30', adversario: 'Instituto Cumbuco Bom de Bola', local: 'Ginásio Piamarta',

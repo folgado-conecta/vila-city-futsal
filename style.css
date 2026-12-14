@@ -354,3 +354,26 @@ small{color:var(--suave);font-size:.88rem}
   .camp-res{grid-template-columns:1fr 1fr}
   #campeao .btn{max-width:360px}
 }
+
+/* Títulos */
+.titulos{padding:56px 0 64px;background:linear-gradient(180deg,var(--preto),var(--vinho) 60%,var(--preto))}
+.titulos[hidden]{display:none}
+.titulos h2{font-size:clamp(2.2rem,10vw,3.4rem);color:#fff}
+.tit-grade{display:grid;gap:16px;margin-top:24px}
+.tit-card{background:var(--grafite);border:2px solid var(--ouro);border-radius:16px;overflow:hidden}
+.tit-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.tit-corpo{padding:14px 16px 18px;display:grid;gap:6px;justify-items:start}
+.tit-selo{font-family:var(--titulo);text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;color:var(--ouro)}
+.tit-corpo h3{font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:1.5rem;line-height:1.1;color:#fff}
+.tit-corpo p:last-child{color:var(--suave);font-size:.92rem}
+@media(min-width:900px){
+  .titulos{padding:80px 0 88px}
+  .tit-grade{grid-template-columns:repeat(3,1fr);gap:24px}
+}
+@media(max-width:480px){
+  .topo{padding:0 10px}
+  .marca img{width:34px;height:34px}
+  .topo nav{gap:0}
+  .topo nav a{font-size:.66rem;letter-spacing:.04em;padding:10px 5px}
+  .topo nav a.entrar{padding:9px 10px;margin-left:2px}
+}
