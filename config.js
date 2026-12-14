@@ -37,11 +37,11 @@ window.VILA = {
   ],
   // Títulos do time (o mais novo primeiro). Para somar um: nova foto em img/ e uma linha aqui.
   TITULOS: [
-    { ano: '2026', curto: 'Copa Férias', competicao: 'Copa Férias de Futsal Base', categoria: 'Sub 15', detalhe: 'Final: 3 x 0 Alto Alegre', foto: 'img/trofeu-copa-ferias-sub15.webp', alt: 'Troféu de campeão da Copa Férias de Futsal Base, Sub 15, 2026' },
-    { ano: '2026', curto: 'Copa Férias', competicao: 'Copa Férias de Futsal Base', categoria: 'Sub 13', detalhe: 'Final: 3 x 0 União Futsal', foto: 'img/trofeu-copa-ferias-sub13.webp', alt: 'Troféu de campeão da Copa Férias de Futsal Base, Sub 13, 2026' },
-    { ano: '2026', curto: 'Liga Ceará', competicao: 'Liga Ceará Social de Futsal', categoria: 'Sub 15', detalhe: 'Final: 1 x 1 com o Instituto Cumbuco Bom de Bola e 4 x 3 nos pênaltis', foto: 'img/trofeu-liga-ceara-sub15.webp', alt: 'Troféu de campeão da Liga Ceará Social de Futsal, Sub 15, 2026' },
-    { ano: '2025', curto: 'Copa XV', competicao: 'Copa XV de Novembro', categoria: 'Sub 15', foto: 'img/trofeu-copa-xv-2025.webp', alt: 'Troféu de campeão da Copa XV de Novembro, Sub 15, 2025' },
-    { ano: '2023', curto: 'Copa XV', competicao: 'Copa XV de Novembro', categoria: 'Sub 15', foto: 'img/trofeu-copa-xv-2023.webp', alt: 'Troféu de campeão da Copa XV de Novembro, Sub 15, 2023' }
+    { ano: '2026', curto: 'Copa Férias', competicao: 'Copa Férias de Futsal Base', categoria: 'Sub 15', detalhe: 'Final: 3 x 0 Alto Alegre', foto: 'img/tit-copa-sub15.webp', alt: 'Troféu de campeão da Copa Férias de Futsal Base, Sub 15, 2026' },
+    { ano: '2026', curto: 'Copa Férias', competicao: 'Copa Férias de Futsal Base', categoria: 'Sub 13', detalhe: 'Final: 3 x 0 União Futsal', foto: 'img/tit-copa-sub13.webp', alt: 'Troféu de campeão da Copa Férias de Futsal Base, Sub 13, 2026' },
+    { ano: '2026', curto: 'Liga Ceará', competicao: 'Liga Ceará Social de Futsal', categoria: 'Sub 15', detalhe: 'Final: 1 x 1 com o Instituto Cumbuco Bom de Bola e 4 x 3 nos pênaltis', foto: 'img/tit-liga-ceara.webp', alt: 'Troféu de campeão da Liga Ceará Social de Futsal, Sub 15, 2026' },
+    { ano: '2025', curto: 'Copa XV', competicao: 'Copa XV de Novembro', categoria: 'Sub 15', foto: 'img/tit-copa-xv-2025.webp', alt: 'Troféu de campeão da Copa XV de Novembro, Sub 15, 2025' },
+    { ano: '2023', curto: 'Copa XV', competicao: 'Copa XV de Novembro', categoria: 'Sub 15', foto: 'img/tit-copa-xv-2023.webp', alt: 'Troféu de campeão da Copa XV de Novembro, Sub 15, 2023' }
   ],
   // Jogos que já ficam no site, sem depender da planilha (dados passados pelo cliente).
   JOGOS_FIXOS: [
