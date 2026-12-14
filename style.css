@@ -297,11 +297,11 @@ small{color:var(--suave);font-size:.88rem}
   .foto img{aspect-ratio:3/2}
 
   .jogos{padding:96px 0 88px}
-  .jogos .miolo{display:grid;grid-template-columns:1fr 1.1fr;column-gap:48px;align-items:start}
-  .jogos .rotulo,.jogos h2{grid-column:1 / -1}
-  .jogos-a{grid-column:1}
-  .jogos-b{grid-column:2}
-  .jogos-b .sub-titulo:first-child{margin-top:0}
+  .jogos .competicao{max-width:none}
+  .jogos .proximo{grid-template-columns:repeat(2,1fr);gap:24px}
+  .jogos .proximo .vazio{grid-column:1 / -1}
+  .jogos-b .lista-jogos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 24px;align-items:stretch}
+  .jogos-b .sub-titulo{margin-top:36px}
   .jogos h2,.destaques h2,.historia h2,.cadastro h2{font-size:clamp(3.4rem,5vw,4.6rem)}
   .prox-card{padding:30px 28px}
   .prox-card h3{font-size:2.1rem}
@@ -416,3 +416,4 @@ small{color:var(--suave);font-size:.88rem}
 .ct{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(209,168,79,.55);padding:0 11px 0 0;overflow:hidden}
 .ct b{background:var(--ouro);color:#161315;padding:7px 9px;margin-right:8px;letter-spacing:.04em}
 @media(min-width:900px){.ct-rot,.ct{font-size:.78rem}.capa-titulos{gap:8px;max-width:40rem}}
+@media(min-width:900px){.jogos .proximo .vazio{padding:22px 24px}}
